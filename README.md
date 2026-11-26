@@ -1,331 +1,112 @@
-<div align="center">
-
 # Antigravity Skills Hub
 
-### The Unified 8-Stage SDLC Agentic Skills Ecosystem &amp; Living Agent OS
-
-[![Architect](https://img.shields.io/badge/Architect-Jamemm-blue?style=flat-square&logo=github)](https://github.com/JameMy0001)
-[![Skills](https://img.shields.io/badge/Skills-68%20Production--Grade-10B981?style=flat-square)](./Skills)
-[![CI Pipeline](https://github.com/JameMy0001/antigravity-skills-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/JameMy0001/antigravity-skills-hub/actions/workflows/ci.yml)
-[![Web Showcase](https://img.shields.io/badge/Web%20Showcase-Live%20Explorer-6366F1?style=flat-square&logo=googlechrome)](https://jamemy0001.github.io/antigravity-skills-hub/)
-[![Platforms](https://img.shields.io/badge/Platforms-Antigravity%20%7C%20Cursor%20%7C%20Claude-purple?style=flat-square)](./setup.sh)
-[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](./LICENSE)
-
-*A production-grade, interconnected cognitive skill ecosystem for autonomous AI coding agents*
-
-[**Explore Live Skills Catalog**](https://jamemy0001.github.io/antigravity-skills-hub/) · [**Documentation**](./Skills) · [**Report an Issue**](../../issues) · [**Request a Skill**](../../issues)
-
-</div>
-
----
-
-## Creator &amp; Credits
-
-This centralized skills architecture was conceived, curated, and engineered by **Jamemm** ([@JameMy0001](https://github.com/JameMy0001)).
-
-| Role | Work |
-|---|---|
-| **System Architect** | Designed the 8-Stage SDLC Lifecycle, Curated Skill Evolution Engine (CSEE), and Autonomous Dispatch Protocol v2.1 |
-| **Knowledge Graph Engineer** | Built the Obsidian visual workflow canvas and bidirectional wikilink mesh across all 68 skills |
-| **Native Systems &amp; CUA Engineer** | Engineered native macOS Accessibility Scanner (`ax-scanner`), Transparent Floating HUD (`computer-use-hud`), and unified bridge (`ag-cua`) |
-| **Security &amp; Hardening** | Hardened XML validators against XXE/SSRF, zero broken relative links, and input-validated modular CLI |
-| **Multi-Platform Integration** | Cross-agent symlinking for Google Antigravity, Cursor IDE, Claude Code &amp; Hermes Agent |
-| **Curator &amp; Maintainer** | Evaluated, formatted, and standardized skills from 10+ AI frameworks into clean Obsidian-native format |
-
-Contact: [Jamerrmool@gmail.com](mailto:Jamerrmool@gmail.com) · GitHub: [@JameMy0001](https://github.com/JameMy0001)
-
----
+A curated, anti-bloat **8-Stage SDLC Agent Skills Vault** (53 core Vault skills + Antigravity native plugins) engineered for Google Antigravity, Obsidian, and cross-agent workflows.
 
 ## Architecture Overview
 
-Antigravity Skills Hub implements an **8-Stage SDLC Skill Dispatch System** paired with an autonomous **Curated Skill Evolution Engine (CSEE)** and **Native macOS Computer Use (CUA)**. One centralized Obsidian knowledge graph auto-routes to the right skill for every coding task, across every major AI agent platform simultaneously.
-
-<p align="center">
-  <img src="docs/assets/architecture-overview.png" alt="Antigravity Skills Hub Architecture Overview" width="100%">
-</p>
-
-### Key Architectural Highlights
-
-- **Autonomous Skill Dispatch Engine v2.1**: Abolished interactive confirmation modal bottlenecks. Features zero-modal execution, instantaneous `/boost` activation, and strict single-agent protocol (zero unauthorized background subagents).
-- **Curated Skill Evolution Engine (CSEE)**: Automated learning system through real-world usage. Automatically extracts clean heuristics into `learned_patterns.md` and logs telemetry into `00 - 📜 Skills Execution Ledger.md` while enforcing a strict 4-tier anti-bloat filtration gate.
-- **Native macOS Computer Use (CUA) Subsystem**: Low-latency GUI automation via native Swift Accessibility API (`ax-scanner`, 5-10ms UI query), floating live indicator (`computer-use-hud`), and unified CLI bridge (`ag-cua` / `codex-agent`).
-- **Dual-Vault Parity Engine**: Continuous 100% byte-for-byte synchronization between local development repository and cloud-synced Obsidian mobile vaults via `rsync`.
-
-### Multi-Platform Integration
-One vault. Every AI agent platform. Simultaneously.
-
-| Platform | Integration Path | Status |
-|---|---|---|
-| **Google Antigravity** | `~/.gemini/config/skills` | [PASS] Symlinked |
-| **Cursor IDE** | `~/.cursor/skills` | [PASS] Symlinked |
-| **Claude Code** | `~/.claude/skills` | [PASS] Compatible |
-| **Hermes Agent** | `~/.hermes/skills` | [PASS] Compatible |
-| **OpenAI Codex CLI** | `~/.local/bin/codex-agent` | [PASS] Native Binary &amp; Runner |
-| **Obsidian** | Native vault with Graph View &amp; Canvas | [PASS] Active |
-
----
+- **Zero-Shadowing Clean Split**: Cursor-only skills live in `Skills-Cursor/`, while `Skills/` links directly to `~/.gemini/config/skills` with zero wasted context budget.
+- **Native Antigravity Plugins**: `superpowers` (v7.0.2), `supabase` (v0.1.17), `context7` (v1.0.1), `obsidian` (v1.2.3), `modern-web-guidance-plugin` (v1.0.2), `vercel-plugin` (v0.56.0), and `chrome-devtools-plugin` (v1.10.1) run natively as plugins.
+- **Curated Skill Evolution Engine (`skill-evolution`)**: Enforces the 4-tier anti-bloat gate, Rule of 10, and centralized telemetry in `00 - 📜 Skills Execution Ledger.md`.
+- **Zero Decorative Emoji Protocol**: Strictly enforced across source code, commit messages, headings, and skill documentation.
 
 ## Quick Start
 
-### Prerequisites
-- macOS, Linux, or Windows (WSL)
-- Python 3.9+ for companion automation scripts
-- [Obsidian](https://obsidian.md) (optional, for Knowledge Graph UI)
-
-### Installation (One Command)
-
 ```bash
-# 1. Clone the repository
-git clone https://github.com/JameMy0001/antigravity-skills-hub.git
-cd antigravity-skills-hub
-
-# 2. Configure git for Unicode filenames (Thai + Emoji)
-git config core.precomposeunicode true
-git config core.quotepath false
-
-# 3. Run the installer (installs all 68 skills + Python dependencies)
 chmod +x setup.sh && ./setup.sh
+./.venv/bin/python verify_skills_vault.py
 ```
 
----
+## Skill Catalog (53 Active Vault Skills Across 8 Stages)
 
-## Modular CLI Options (`setup.sh`)
+### Stage 1: New Features & Architecture (10 skills)
 
-The installer supports flexible, targeted installations:
-
-```bash
-# Install and link all 68 skills (default)
-./setup.sh
-
-# List all available skills organized by SDLC stage
-./setup.sh --list
-
-# Link only a specific skill (e.g. claude-design)
-./setup.sh --skill claude-design
-
-# Link only skills belonging to a specific SDLC stage (1-8)
-./setup.sh --stage 4
-
-# Fast linking without installing Python packages
-./setup.sh --stage 1 --no-deps
-
-# Show full usage help
-./setup.sh --help
-```
-
-### Windows Users
-```powershell
-# Run as Administrator
-.\setup.ps1
-```
-
----
-
-## Autonomous Skill Evolution Engine (`evolve-skill`)
-
-Antigravity Skills Hub features an integrated evolution engine that allows agent skills to get progressively smarter with use, without suffering from prompt bloat or hallucinated rules.
-
-```bash
-# Record an execution session and audit heuristics
-evolve-skill log --skill systematic-debugging --duration 12.4 --tokens 840 --status PASS
-
-# Distill and inject a verified heuristic
-evolve-skill learn --skill systematic-debugging --heuristic "Verify file exists before invoking AST parser"
-
-# Audit all 68 skills for anti-bloat compliance (Rule of 10 & Token budget)
-evolve-skill audit
-```
-
-### 4-Tier Anti-Bloat Filtration Pipeline
-1. **Ephemerality Gate**: Rejects session-specific artifacts, temporary file paths, and one-off bug fixes.
-2. **Deduplication Gate**: Performs semantic matching to merge related learnings into existing rules.
-3. **Hard-Cap Rule of 10**: Enforces a strict ceiling of maximum 10 active rules per skill. Lower-value rules are pruned when new insights arrive.
-4. **Token Budget Gate**: Strictly restricts each rule to under 250 tokens to protect agent context windows.
-
----
-
-## Interactive Web Showcase
-
-Explore all 68 skills in our responsive web catalog at [**jamemy0001.github.io/antigravity-skills-hub**](https://jamemy0001.github.io/antigravity-skills-hub/):
-- **Real-Time Live Search**: Instant filtering by skill name, description, category, or tags.
-- **Stage Filtering**: Filter by any of the 8 SDLC stages.
-- **One-Click Prompt Copy**: Instantly copy trigger prompts formatted for any AI chat.
-- **Dark/Light Theme**: Built with modern CSS custom properties and responsive card grid.
-
----
-
-## Skill Catalog (68 Skills Across 8 Stages)
-
-### Stage 01 — New Features &amp; Business Logic (8 skills)
 | Skill | Description |
 |---|---|
-| `tdd-workflow` | Red-Green-Refactor TDD with 80%+ coverage: unit, integration &amp; E2E tests |
-| `brainstorming` | Explore intent, requirements, and design trade-offs before implementation |
-| `writing-plans` | Write comprehensive, bite-sized implementation plans from specs |
-| `api-design` | REST API design: resources, status codes, pagination, versioning, rate limiting |
-| `backend-patterns` | Node.js/Express/Next.js backend architecture and data access patterns |
-| `fastapi-backend` | High-performance async Python APIs: FastAPI, Pydantic v2, Clean Architecture |
-| `subagent-driven-development` | Structured plan execution with task-level code reviews and self-contained prompts |
-| `architecture-diagram` | Dark-themed SVG architecture and system flow diagrams in interactive HTML |
+| `api-design` | REST API design patterns including resource naming, status codes, pagination, filtering, error responses, versioning, and rate ... |
+| `architecture-diagram` | Generate dark-themed SVG architecture, cloud infrastructure, and system flow diagrams embedded in standalone interactive HTML. |
+| `backend-patterns` | Backend architecture patterns, API design, database optimization, and server-side best practices for Node.js, Express, and Next... |
+| `enterprise-multi-agent-system` | Architecture, governance, and operational standards for enterprise-grade multi-agent systems (21 agents, 7 divisions) running o... |
+| `expo-native-ui` | Build beautiful, native-feeling Expo screens. Covers Apple HIG styling, semantic colors, native controls, SF Symbols, media, vi... |
+| `expo-router` | Navigation and routing for Expo Router. Covers file-based routes, groups and dynamic routes, folder organization, Link with pre... |
+| `expo-upgrade` | Guidelines for upgrading Expo SDK versions and fixing dependency issues |
+| `fastapi-backend` | FastAPI best practices covering project structure, Pydantic v2 schemas, dependency injection, async handlers, authentication, a... |
+| `python-testing` | Python testing strategies using pytest, TDD methodology, fixtures, mocking, parametrization, and coverage requirements. Use whe... |
+| `tdd-workflow` | Use this skill when writing new features, fixing bugs, or refactoring code. Enforces test-driven development with 80%+ coverage... |
 
-### Stage 02 — Bug Fixing &amp; Defect Resolution (3 skills)
+### Stage 2: Bug Fixing & Root Cause (1 skills)
+
 | Skill | Description |
 |---|---|
-| `systematic-debugging` | 4-phase root cause analysis: understand, reproduce, isolate, fix |
-| `orch-fix-defect` | Orchestrate bug fixing: failing regression test → fix → review → commit |
-| `agent-introspection-debugging` | Self-debugging for AI agent failures with structured diagnosis reports |
+| `orch-fix-defect` | Orchestrate fixing a bug — reproduce it as a failing regression test, fix to green, review, and gated commit — by delegating ea... |
 
-### Stage 03 — Database &amp; Migrations (2 skills)
+### Stage 3: Database & Containers (2 skills)
+
 | Skill | Description |
 |---|---|
-| `database-migrations` | Zero-downtime migrations: PostgreSQL, MySQL, Prisma, Drizzle, Kysely |
-| `docker-and-compose` | Production containerization: multi-stage Dockerfiles, Compose, non-root security |
+| `database-migrations` | Safe, reversible database migration patterns: forward-only production changes, expand-contract zero-downtime renames, concurren... |
+| `docker-and-compose` | Production containerization patterns, multi-stage Dockerfiles, Docker Compose orchestrations, non-root security hardening, and ... |
 
-### Stage 04 — Web &amp; Frontend Craft (8 skills)
+### Stage 4: Web, Mobile UI & Browser (7 skills)
+
 | Skill | Description |
 |---|---|
-| `claude-design` | World-class UI/UX: 4-layer atomic button craft, 7 archetypes, 10-point quality gates |
-| `modern-web-guidance` | MANDATORY first-check for HTML/CSS/JS tasks — checks latest web APIs |
-| `nextjs-fullstack` | Next.js 15 App Router, React Server Components (RSC), Server Actions &amp; caching |
-| `canvas` | Live React canvas artifacts: data visualizations, interactive explorations |
-| `playwright-cli` | Browser automation, E2E testing, screenshots, web scraping |
-| `playwright-trace` | Inspect Playwright trace zip files: actions, requests, console errors |
-| `chrome-extensions` | Build Chrome Extensions with Manifest V3: service workers, content scripts |
-| `visualize` | Inline charts, Mermaid diagrams, and compact visual representations |
+| `automate-ku` | Production-grade automated system for executing KU Mastery (mastery-ku.com) Moodle LMS coursework, interactive H5P modules, SCO... |
+| `claude-design` | World-class frontend UI/UX design craft with dual-mode delivery (standalone HTML artifacts with Tweaks panel and production Rea... |
+| `nextjs-fullstack` | Fullstack Next.js 16+ App Router engineering, React 19 Server Components and Actions, proxy.ts routing boundaries, explicit "us... |
+| `playwright-cli` | Automate browser interactions, test web pages and work with Playwright tests. |
+| `playwright-trace` | Inspect Playwright trace zip files from CLI: list actions, view requests, inspect console errors, snapshots, and execution scre... |
+| `speexx-automation` | Automates Speexx language learning courseware (CEFR levels A1, A2, B1, etc.) and timed Level Exit Tests via Chrome DevTools Pro... |
+| `ui-ux-pro-max` | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixin... |
 
-### Stage 05 — Security &amp; Code Quality (8 skills)
+### Stage 5: Security & Code Quality (8 skills)
+
 | Skill | Description |
 |---|---|
-| `review-security` | Security review subagent for code changes |
-| `determine_threat_model` | Build threat models: entry points, trust boundaries, attack surfaces |
-| `error-handling` | Typed errors, retries, circuit breakers in TypeScript/Python/Go |
-| `verification-before-completion` | Verify before claiming done — test evidence before assertions |
-| `no-emoji-minimalism` | Strict plain text typography &amp; zero decorative emojis in code, commits, and docs |
-| `receiving-code-review` | Process code review feedback with technical rigor and honest debate |
-| `review-bugbot` | Bugbot review subagent for automated bug detection |
-| `review` | General code review for quality, maintainability, and correctness |
+| `agent-security-hardening` | Security hardening guidance for AI agent frameworks that process untrusted content, invoke tools, write workspace files, manage... |
+| `determine_threat_model` | Build a threat model for the repository or component to identify entry points, trust boundaries, sensitive data paths, attack s... |
+| `differential-review` | Performs security-focused differential review of code changes. Adapts analysis depth to codebase size, uses git blame for conte... |
+| `error-handling` | Patterns for robust error handling across TypeScript, Python, and Go. Covers typed errors, error boundaries, retries, circuit b... |
+| `no-emoji-minimalism` | Strictly enforces plain text typography and eliminates decorative emojis across source code, commit messages, technical documen... |
+| `review-security` | Security review workflow for PRs, diffs, APIs, and agent codebases. Coordinates differential security review, fail-open insecur... |
+| `sharp-edges` | Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. Use when reviewing AP... |
+| `supply-chain-risk-auditor` | Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile... |
 
-### Stage 06 — Git, Commits &amp; Release Flow (11 skills)
+### Stage 6: Git, CI/CD & Release (6 skills)
+
 | Skill | Description |
 |---|---|
-| `git-workflow` | Branching strategies, Conventional Commits, merge vs rebase, conflict resolution |
-| `github-pr-workflow` | PR lifecycle: branch, commit, open PR, monitor CI, merge safely |
-| `kubernetes-manifests` | Production Kubernetes manifests: Deployments, Services, Ingress, Probes |
-| `using-git-worktrees` | Isolated feature work via git worktrees |
-| `finishing-a-development-branch` | Integration readiness: verify tests, clean worktrees, prepare PR |
-| `split-to-prs` | Split large changes into small, reviewable pull requests |
-| `autopilot` | Keep PRs merge-ready by triaging comments and fixing CI in a loop |
-| `deploy-with-vercel` | Deploy web projects to Vercel with zero config |
-| `new-repo` | Create and push Cursor-hosted repositories |
-| `share` | Save, back up, or share current project |
-| `origin` | Install/sign in to the Cursor origin CLI |
+| `autopilot` | Keep a PR merge-ready by triaging comments, resolving clear conflicts, and fixing CI in a loop. |
+| `eas-workflows` | Helps understand and write EAS workflow YAML files for Expo projects. Use this skill when the user asks about CI/CD or workflow... |
+| `git-workflow` | Git workflow patterns including branching strategies, commit conventions, merge vs rebase, conflict resolution, and collaborati... |
+| `github-pr-workflow` | GitHub PR lifecycle: branch, commit with conventional standards, open PR with templates, monitor CI checks, and merge safely. |
+| `kubernetes-manifests` | Production-grade Kubernetes manifests, Deployments with zero-downtime rolling updates, Services, Ingress with TLS, ConfigMaps, ... |
+| `split-to-prs` | Split current work into small reviewable PRs. Use when the user asks to split a chat, set of changes, branch, or PR. |
 
-### Stage 07 — Tooling, Orchestration &amp; Science (22 skills)
+### Stage 7: Tooling, MCP & Agent Ops (12 skills)
+
 | Skill | Description |
 |---|---|
-| `codebase-onboarding` | Architectural recon, key entry points, conventions &amp; CLAUDE.md generation |
-| `codex-harness-agent` | OpenAI Agents API, Codex Cloud Harness, session state &amp; Computer Use |
-| `llm-wiki` | Build and query interlinked Markdown knowledge base for deep research |
-| `skill-evolution` | Curated anti-bloat skill evolution engine with Rule of 10 hard-cap |
-| `tmux` | Remote-control tmux sessions for persistent interactive CLI processes |
-| `excalidraw` | Hand-drawn Excalidraw JSON diagrams: flowcharts, sequence diagrams, maps |
-| `baoyu-infographic` | Convert technical concepts into visual infographics with 21 layouts/styles |
-| `create-skill` | Author new Agent Skills with complete reference specifications &amp; examples |
-| `create-rule` | Create persistent AI guidance rules and coding standards |
-| `create-hook` | Create Cursor hooks for automated agent event behaviors |
-| `create-subagent` | Define and spawn specialized subagents for delegated tasks |
-| `automate` | Create Cursor Automations for workflow automation |
-| `goal` | Long-running goal achievement with thoroughness and iteration |
-| `sdk` | Build apps and scripts with the Cursor SDK (TypeScript/Python) |
-| `statusline` | Configure custom CLI status line with session context |
-| `update-cli-config` | Modify Cursor CLI configuration settings |
-| `update-cursor-settings` | Modify Cursor/VSCode user settings.json |
-| `loop` | Run prompts or skills on recurring intervals |
-| `onboard` | Onboard yourself or others into a codebase quickly |
-| `migrate-to-skills` | Migrate legacy workflows to modern Obsidian skills |
-| `rename-chat` | Rename current chat conversation for organization |
-| `shell` | Execute shell commands safely in the agent context |
+| `agent-introspection-debugging` | Structured self-debugging workflow for AI agent failures using capture, diagnosis, contained recovery, and introspection report... |
+| `baoyu-infographic` | Convert complex technical concepts and workflows into visual infographics with 21 layouts and 21 styles (Morandi, hand-drawn, t... |
+| `codebase-onboarding` | Analyze an unfamiliar codebase and generate a structured onboarding guide with architecture map, key entry points, conventions,... |
+| `codex-computer-use` | Control macOS apps, desktop windows, mouse, keyboard, and signed-in browsers through the connected Codex Computer Use MCP serve... |
+| `create-skill` | Create new skills, modify and improve existing skills, run evals, benchmark performance, and optimize skill descriptions for ac... |
+| `excalidraw` | Create and edit hand-drawn Excalidraw JSON diagrams: architecture layouts, flowcharts, sequence diagrams, and visual system maps. |
+| `llm-wiki` | Karpathy's LLM Wiki: build and query an interlinked Markdown knowledge base for deep research, engineering notes, and codebase ... |
+| `mcp-builder` | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services throug... |
+| `reverse-engineer-anything` | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact o... |
+| `skill-evolution` | Curated, anti-bloat skill evolution engine. Extracts high-value architectural lessons, consolidates heuristic rules (max 10 rul... |
+| `tmux` | Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output for persistent background proc... |
+| `visualloop` | Auto-launches the VisualLoop desktop app whenever generating or modifying visual artifacts (SVG, HTML UI, diagrams, slides, moc... |
 
-### Stage 08 — Productivity &amp; Office Documents (6 skills)
+### Stage 8: Productivity & Documents (7 skills)
+
 | Skill | Description |
 |---|---|
-| `document-design` | Editorial publication styling, 60-30-10 color harmony, Tufte tables, Anthropic whitepaper spec |
-| `docx` | Create, inspect, modify Word `.docx` documents, tracked changes, tables, styles |
-| `xlsx` | Create, read, edit Excel `.xlsx` spreadsheets, formulas, multi-sheet management |
-| `powerpoint` | Create, read, edit PowerPoint `.pptx` presentations and slide thumbnails |
-| `pdf` | Create, merge, split, fill PDF forms, inspect bounding boxes, extract text |
-| `ocr-and-documents` | Extract text, tables, math from scanned PDFs and images via PyMuPDF/Marker |
-
----
-
-## Security Hardening &amp; Quality Engineering
-
-This vault is engineered to production standards:
-- **XML Security**: All Office document validators (`docx`, `powerpoint`) enforce `resolve_entities=False` and `no_network=True` to eliminate XML External Entity (XXE) and SSRF risks.
-- **Zero Broken Links**: 100% relative link integrity verified across all 68 skills.
-- **Single-Agent Protocol**: Strict prohibition on autonomous runaway subagents to eliminate token exhaustion.
-- **Continuous Integration**: Automated GitHub Actions testing YAML frontmatter, directory structures, script compilation, and link integrity on every push.
-- **Anti-Bloat Heuristic Audit**: Enforced Rule of 10 and token limits in CI before any skill modifications can be merged.
-
----
-
-## Obsidian Knowledge Graph
-
-Open this repository directly in [Obsidian](https://obsidian.md):
-1. **Open folder as vault** → select `antigravity-skills-hub`
-2. Press `Cmd+G` (Mac) or `Ctrl+G` (Windows) → **Interactive Graph View**
-3. Open `00 - 🧭 Skills Dashboard.md` for the central command dashboard
-4. Open `01 - 🗺️ Skills Workflow.canvas` for the visual SDLC workflow map
-
-All 68 skills are interconnected via bidirectional `[[Wikilinks]]` with color-coded stage groupings.
-
----
-
-## Automated Verification
-
-Verify your installation at any time:
-
-```bash
-python3 verify_skills_vault.py
-```
-
-The test runner validates:
-1. `SKILL.md` readability and UTF-8 encoding across all 68 directories
-2. Valid YAML frontmatter and `## 🔗 Connected Skills`
-3. 100% parity between local mirror and iCloud Vault
-4. Symlink health in `~/.gemini` and `~/.cursor`
-5. Zero broken wikilinks or relative paths
-6. Visual Canvas coverage
-7. Graph view color mappings
-
----
-
-## Citation
-
-If you use Antigravity Skills Hub in your research, agents, or open-source projects:
-
-```bibtex
-@software{jamemm2026antigravity,
-  author = {Jamemm},
-  title = {Antigravity Skills Hub: Unified 8-Stage SDLC Agentic Skills Ecosystem},
-  url = {https://github.com/JameMy0001/antigravity-skills-hub},
-  version = {2.2.0},
-  year = {2026},
-}
-```
-
----
-
-## License
-
-Copyright © 2026 **Jamemm** ([@JameMy0001](https://github.com/JameMy0001))
-
-Licensed under the [MIT License](./LICENSE). Third-party notices and upstream attributions are documented in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
-
-<div align="center">
-
-*Engineered by [Jamemm](https://github.com/JameMy0001) · Star ⭐ this repository if it helps you build better AI agents!*
-
-</div>
-
-<!-- v2.2.0 synchronized: 2026-10-02 -->
+| `document-design` | Production-grade editorial document styling, publication design, 60-30-10 color harmony, Edward Tufte table rules, typographic ... |
+| `docx` | Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.do... |
+| `ocr-and-documents` | Extract text, tables, and mathematical formulas from scanned PDFs, images, and papers using PyMuPDF and Marker-PDF OCR. |
+| `pdf` | Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs... |
+| `powerpoint` | Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide... |
+| `xlsx` | Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, r... |
+| `youtube-anime-metadata` | Standardizes high-CTR viral YouTube metadata generation for anime/donghua/wuxia novel videos for ROCK Spoiler. Generates 5 vira... |

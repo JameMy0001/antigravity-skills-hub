@@ -105,28 +105,28 @@ This skill includes an automated Python linter and auto-fixer:
 
 ```bash
 # Check current directory for forbidden emojis
-python3 Skills/no-emoji-minimalism/scripts/lint_no_emoji.py --check .
+python3 ~/.gemini/config/skills/no-emoji-minimalism/scripts/lint_no_emoji.py --check .
 
 # Automatically strip forbidden emojis while preserving whitelisted status markers
-python3 Skills/no-emoji-minimalism/scripts/lint_no_emoji.py --fix .
+python3 ~/.gemini/config/skills/no-emoji-minimalism/scripts/lint_no_emoji.py --fix .
 
 # Check only git staged files before committing
-python3 Skills/no-emoji-minimalism/scripts/lint_no_emoji.py --staged
+python3 ~/.gemini/config/skills/no-emoji-minimalism/scripts/lint_no_emoji.py --staged
 
 # Validate git commit message file
-python3 Skills/no-emoji-minimalism/scripts/lint_no_emoji.py --commit-msg .git/COMMIT_EDITMSG
+python3 ~/.gemini/config/skills/no-emoji-minimalism/scripts/lint_no_emoji.py --commit-msg .git/COMMIT_EDITMSG
 ```
 
 ### Git Hooks Integration
 - **Pre-Commit Hook** (`.git/hooks/pre-commit`):
   ```bash
   #!/usr/bin/env bash
-  python3 Skills/no-emoji-minimalism/scripts/lint_no_emoji.py --staged || exit 1
+  python3 ~/.gemini/config/skills/no-emoji-minimalism/scripts/lint_no_emoji.py --staged || exit 1
   ```
 - **Commit-Msg Hook** (`.git/hooks/commit-msg`):
   ```bash
   #!/usr/bin/env bash
-  python3 Skills/no-emoji-minimalism/scripts/lint_no_emoji.py --commit-msg "$1" || exit 1
+  python3 ~/.gemini/config/skills/no-emoji-minimalism/scripts/lint_no_emoji.py --commit-msg "$1" || exit 1
   ```
 
 ---
@@ -141,12 +141,12 @@ python3 Skills/no-emoji-minimalism/scripts/lint_no_emoji.py --commit-msg .git/CO
 
 ---
 
-## 🔗 Connected Skills
+## Connected Skills
 
 - [[Skills/document-design/SKILL|document-design]] — Production editorial document styling and Edward Tufte typography
 - [[Skills/git-workflow/SKILL|git-workflow]] — Pure Conventional Commits and clean git branching
 - [[Skills/tdd-workflow/SKILL|tdd-workflow]] — Clean test matrices with functional status indicators
-- [[Skills/verification-before-completion/SKILL|verification-before-completion]] — Evidence-based verification without decorative noise
+- `verification-before-completion` (from `superpowers` plugin) — Evidence-based verification without decorative noise
 - [[Skills/review-security/SKILL|review-security]] — Code quality and security review hygiene
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

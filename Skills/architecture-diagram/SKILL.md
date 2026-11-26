@@ -150,9 +150,9 @@ skill_view(name="architecture-diagram", file_path="templates/template.html")
 The template contains working examples of every component type (frontend, backend, database, cloud, security), arrow styles (standard, dashed, curved), security groups, region boundaries, and the legend — use it as your structural reference when generating diagrams.
 
 ---
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 - [[Skills/backend-patterns/SKILL|backend-patterns]] — ถ่ายทอดภาพสถาปัตยกรรม Backend ลงในแผนภาพ
-- [[Skills/brainstorming/SKILL|brainstorming]] — นำไปใช้ประกอบการ Brainstorm ออกแบบระบบ
+- `brainstorming` (from `superpowers` plugin) — นำไปใช้ประกอบการ Brainstorm ออกแบบระบบ
 - [[Skills/excalidraw/SKILL|excalidraw]] — วาดผังแบบร่าง Hand-drawn คู่ขนานกัน
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

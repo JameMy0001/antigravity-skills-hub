@@ -58,8 +58,8 @@ Keep it short: PR titles and URLs, plus anything left on the starting branch or 
 
 ---
 
-## 🔗 Connected Skills
-- [[Skills/autopilot/SKILL|autopilot]]
-- [[Skills/review/SKILL|review]]
+## Connected Skills
+- [[Skills/autopilot/SKILL|autopilot]] -- Keep split PRs merge-ready through CI and review comments
+- [[Skills/git-workflow/SKILL|git-workflow]] -- Conventional commits and branching conventions
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

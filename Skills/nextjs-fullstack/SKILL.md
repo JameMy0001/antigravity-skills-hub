@@ -1,9 +1,10 @@
 ---
 name: nextjs-fullstack
-description: Fullstack Next.js 15 App Router engineering, React Server Components (RSC) boundary patterns, Server Actions with validation, and cache management.
+description: Fullstack Next.js 16+ App Router engineering, React 19 Server Components and Actions, proxy.ts routing boundaries, explicit "use cache" strategies, and Tailwind CSS v4.
 aliases:
   - nextjs
-  - next15
+  - next16
+  - nextjs-fullstack
   - app-router
   - server-components
   - server-actions
@@ -12,77 +13,89 @@ tags:
   - agent-skill
   - nextjs
   - react
+  - tailwind-v4
   - fullstack
   - frontend
   - stage-4
 ---
 
-# Next.js 15 Fullstack & App Router Architecture
+# Next.js 16+ Fullstack & App Router Architecture
 
-Production guidelines for modern fullstack Next.js 15 applications utilizing the App Router architecture, React Server Components (RSC), type-safe Server Actions, and predictable caching strategies.
+Production guidelines for modern fullstack Next.js 16+ applications utilizing Turbopack, React 19 Server Components (RSC), explicit caching (`"use cache"`), async request boundaries, `proxy.ts`, and Tailwind CSS v4.
+
+> **Version Verification**: Before writing non-trivial Next.js APIs, inspect `node_modules/next/dist/docs` if present in the workspace or query the `context7` MCP server for the installed Next.js version.
 
 ---
 
 ## Core Architectural Principles
 
-1. **Server Components by Default**:
+1. **Server Components by Default (React 19)**:
    - Keep components as React Server Components (RSC) by default for zero client bundle overhead and direct backend/database access.
-   - Only add `'use client'` at the absolute leaf nodes that require client-side interactivity (`useState`, `useEffect`, browser event listeners).
-2. **Server Actions with Schema Validation**:
-   - Every Server Action must validate inputs using a strict validation schema (e.g. Zod) before executing mutations.
-   - Always return typed result objects `{ success: boolean, data?: T, error?: string }` instead of throwing raw errors.
-3. **Granular Caching & Invalidation**:
-   - Utilize `revalidateTag(tag)` for targeted cache invalidation rather than aggressive `revalidatePath()`.
-   - Wrap expensive database queries in `unstable_cache` with deterministic cache keys and tags.
-4. **Streaming with Suspense**:
-   - Wrap slow asynchronous data fetches in `<Suspense fallback={<Skeleton />}>` to deliver instant First Contentful Paint (FCP).
+   - Add `'use client'` only at leaf nodes requiring interactivity, browser APIs, or React client hooks (`useState`, `useActionState`, `useEffect`).
+   - Do not use removed React 19 legacy patterns (string refs, `defaultProps` on function components).
+
+2. **Mandatory Async Request Boundaries**:
+   - In Next.js 15/16+, `params`, `searchParams`, `cookies()`, and `headers()` are asynchronous. Always `await` them:
+     ```tsx
+     export default async function Page({
+       params,
+       searchParams,
+     }: {
+       params: Promise<{ id: string }>;
+       searchParams: Promise<{ tab?: string }>;
+     }) {
+       const { id } = await params;
+       const { tab } = await searchParams;
+       // ...
+     }
+     ```
+
+3. **Explicit Caching (`"use cache"`) & Tag Invalidation**:
+   - Prefer explicit opt-in caching with the `"use cache"` directive, `cacheTag()`, and `cacheLife()` rather than relying on implicit fetch caching or deprecated `unstable_cache` where Cache Components are enabled.
+   - Use `revalidateTag(tag, profile)` / `updateTag(tag)` according to the installed Next.js 16 docs for targeted invalidation after mutations.
+
+4. **Network Boundary (`proxy.ts`)**:
+   - Next.js 16 replaces `middleware.ts` with `proxy.ts` (exporting `proxy`) for request interception, redirects, and header rewrites at the routing boundary.
+   - Keep auth/authorization verification inside Server Components, Route Handlers, and Server Actions -- never rely solely on `proxy.ts` for security enforcement.
+
+5. **Turbopack Default & Clean Tooling**:
+   - Turbopack is the default bundler for both `next dev` and `next build` in Next.js 16+.
+   - Run ESLint directly (`eslint .`) rather than removed `next lint`.
+
+6. **Tailwind CSS v4 CSS-First Design Tokens**:
+   - Configure design tokens directly in CSS with `@import "tailwindcss";` and `@theme { ... }` instead of legacy `tailwind.config.js`.
 
 ---
 
 ## Standard Patterns & Recipes
 
-### 1. Server Component with Streaming & Fallback
+### 1. Server Component with Streaming & Async Params
 
 ```tsx
-// app/dashboard/page.tsx
+// app/dashboard/[workspaceId]/page.tsx
 import { Suspense } from 'react';
 import { UserStats } from '@/components/dashboard/user-stats';
 import { StatsSkeleton } from '@/components/dashboard/skeletons';
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  params,
+}: {
+  params: Promise<{ workspaceId: string }>;
+}) {
+  const { workspaceId } = await params;
+
   return (
     <div className="p-8 space-y-6">
-      <h1 className="text-2xl font-bold tracking-tight text-neutral-900">Dashboard</h1>
+      <h1 className="text-2xl font-semibold tracking-tight">Dashboard</h1>
       <Suspense fallback={<StatsSkeleton />}>
-        <UserStats />
+        <UserStats workspaceId={workspaceId} />
       </Suspense>
-    </div>
-  );
-}
-
-// components/dashboard/user-stats.tsx
-async function getUserStats() {
-  const res = await fetch('https://api.example.com/stats', {
-    next: { tags: ['user-stats'], revalidate: 300 } // Cache 5 min
-  });
-  if (!res.ok) throw new Error('Failed to load stats');
-  return res.json();
-}
-
-export async function UserStats() {
-  const stats = await getUserStats();
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-      <div className="p-4 rounded-xl border border-neutral-200 bg-white">
-        <p className="text-sm text-neutral-500">Total Users</p>
-        <p className="text-2xl font-semibold">{stats.totalUsers.toLocaleString()}</p>
-      </div>
     </div>
   );
 }
 ```
 
-### 2. Type-Safe Server Action with Zod
+### 2. Type-Safe Server Action with Zod & React 19 `useActionState`
 
 ```ts
 // actions/user-actions.ts
@@ -93,7 +106,7 @@ import { revalidateTag } from 'next/cache';
 
 const UpdateProfileSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Invalid email address')
+  email: z.string().email('Invalid email address'),
 });
 
 export type ActionState = {
@@ -102,25 +115,27 @@ export type ActionState = {
   errors?: Record<string, string[]>;
 };
 
-export async function updateProfile(prevState: ActionState, formData: FormData): Promise<ActionState> {
+export async function updateProfile(
+  _prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
   const validated = UpdateProfileSchema.safeParse({
     name: formData.get('name'),
-    email: formData.get('email')
+    email: formData.get('email'),
   });
 
   if (!validated.success) {
     return {
       success: false,
-      errors: validated.error.flatten().fieldErrors
+      errors: validated.error.flatten().fieldErrors,
     };
   }
 
   try {
-    // Perform database mutation
-    // await db.user.update(...)
-    revalidateTag('user-profile');
+    // Perform authenticated database mutation
+    revalidateTag('user-profile', 'max');
     return { success: true, message: 'Profile updated successfully' };
-  } catch (err) {
+  } catch {
     return { success: false, message: 'Internal server error' };
   }
 }
@@ -128,10 +143,10 @@ export async function updateProfile(prevState: ActionState, formData: FormData):
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
-- [[Skills/claude-design/SKILL|claude-design]] — ออกแบบ UI Components, ปุ่ม Atomic และโครงสร้างหน้าเว็บที่ประณีต
-- [[Skills/modern-web-guidance/SKILL|modern-web-guidance]] — ตรวจสอบมาตรฐาน Web APIs และ Core Web Vitals
-- [[Skills/api-design/SKILL|api-design]] — กำหนดโครงสร้าง Route Handlers (`app/api/.../route.ts`)
-- [[Skills/tdd-workflow/SKILL|tdd-workflow]] — เขียน Unit/Integration Tests ด้วย Vitest หรือ Jest
+## Connected Skills
 
-<!-- v1.1.0 synchronized: 2026-09-29 -->
+- [[Skills/claude-design/SKILL|claude-design]] -- Atomic UI craft, surface archetypes, and anti-slop diagnostics
+- [[Skills/ui-ux-pro-max/SKILL|ui-ux-pro-max]] -- Searchable design tokens, font pairings, and accessibility rules
+- [[Skills/api-design/SKILL|api-design]] -- Route Handlers (`app/api/.../route.ts`) and REST contracts
+- [[Skills/tdd-workflow/SKILL|tdd-workflow]] -- Unit and integration tests with Vitest
+- [[Skills/playwright-cli/SKILL|playwright-cli]] -- E2E verification and visual checks

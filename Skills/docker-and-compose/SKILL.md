@@ -21,7 +21,7 @@ Production-grade containerization standards for modern web applications, microse
 
 ---
 
-## 🛡️ Core Rules & Anti-Patterns
+## Core Rules & Anti-Patterns
 
 1. **Always Use Multi-Stage Builds**:
    - Separate build-time dependencies (compilers, devDependencies, header files) from runtime artifacts.
@@ -29,21 +29,21 @@ Production-grade containerization standards for modern web applications, microse
 2. **Never Run as Root**:
    - Explicitly create and switch to a non-privileged user (`USER appuser` or `USER node` / `USER nonroot`).
 3. **Optimize Docker Layer Caching**:
-   - Copy dependency manifests (`package.json`, `pnpm-lock.yaml`, `requirements.txt`, `go.mod`) and install dependencies *before* copying application source code.
+   - Copy dependency manifests (`package.json`, `pnpm-lock.yaml`, `pyproject.toml`, `uv.lock`, `go.mod`) and install dependencies *before* copying application source code.
 4. **Always Provide a `.dockerignore`**:
-   - Exclude `.git`, `node_modules`, `.env*`, `__pycache__`, build artifacts, and test coverage reports.
+   - Exclude `.git`, `node_modules`, `.venv`, `.env*`, `__pycache__`, build artifacts, and test coverage reports.
 5. **Always Configure Health Checks**:
    - Add native `HEALTHCHECK` directives in Dockerfile and Compose services to enable zero-downtime restarts.
 
 ---
 
-## 📦 Reference Architectures
+## Reference Architectures
 
-### 1. Production Node.js / Next.js Multi-Stage Dockerfile
+### 1. Production Node.js / Next.js Multi-Stage Dockerfile (Node 22/24 LTS)
 
 ```dockerfile
 # Stage 1: Base setup
-FROM node:20-alpine AS base
+FROM node:22-alpine AS base
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -60,7 +60,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable pnpm && pnpm build
 
 # Stage 4: Production runner
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
@@ -82,24 +82,27 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
 CMD ["node", "server.js"]
 ```
 
-### 2. Production Python / FastAPI Dockerfile
+### 2. Production Python / FastAPI Dockerfile (Python 3.13 + uv)
 
 ```dockerfile
-FROM python:3.11-slim AS builder
+FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS builder
 WORKDIR /app
-RUN apt-get update && apt-get install -y --no-install-recommends build-essential && rm -rf /var/lib/apt/lists/*
-COPY requirements.txt .
-RUN pip install --no-cache-dir --user -r requirements.txt
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
 
-FROM python:3.11-slim AS runner
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-install-project --no-dev
+
+COPY . .
+RUN uv sync --locked --no-dev
+
+FROM python:3.13-slim-bookworm AS runner
 WORKDIR /app
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PATH=/home/appuser/.local/bin:$PATH
+    PATH="/app/.venv/bin:$PATH"
 
 RUN useradd -m -u 1001 appuser
-COPY --from=builder --chown=appuser:appuser /root/.local /home/appuser/.local
-COPY --chown=appuser:appuser . .
+COPY --from=builder --chown=appuser:appuser /app /app
 
 USER appuser
 EXPOSE 8000
@@ -107,10 +110,10 @@ EXPOSE 8000
 HEALTHCHECK --interval=15s --timeout=3s --retries=3 \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" || exit 1
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
 ```
 
-### 3. Local Development `docker-compose.yml`
+### 3. Local Development `compose.yaml`
 
 ```yaml
 services:
@@ -130,7 +133,7 @@ services:
         condition: service_healthy
 
   db:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -151,9 +154,8 @@ volumes:
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
-- [[Skills/database-migrations/SKILL|database-migrations]] — รัน Migration เชื่อมต่อกับ Database Container แบบปลอดภัย
-- [[Skills/deploy-with-vercel/SKILL|deploy-with-vercel]] — ทางเลือกในการ Deploy Web Application สู่ Cloud
-- [[Skills/systematic-debugging/SKILL|systematic-debugging]] — วินิจฉัยข้อผิดพลาดในการบิลด์และรัน Container
+## Connected Skills
 
-<!-- v1.1.0 synchronized: 2026-09-29 -->
+- [[Skills/database-migrations/SKILL|database-migrations]] -- Run migrations against containerized databases safely
+- [[Skills/kubernetes-manifests/SKILL|kubernetes-manifests]] -- Package container images for Kubernetes deployments
+- [[Skills/supply-chain-risk-auditor/SKILL|supply-chain-risk-auditor]] -- Audit dependencies before baking production images

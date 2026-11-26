@@ -130,8 +130,8 @@ tmux -S "$SOCKET" capture-pane -p -t agent-1 -S -500
 - `-l` history lines to search (integer, default 1000)
 
 ---
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
-- [[Skills/shell/SKILL|shell]] — ควบคุมการรันคำสั่ง Terminal ผ่าน AI
-- [[Skills/automate/SKILL|automate]] — ผูกงานอัตโนมัติเข้ากับ Persistent Sessions
+## Connected Skills
+- [[Skills/playwright-cli/SKILL|playwright-cli]] -- Long-running browser or test automation sessions
+- [[Skills/enterprise-multi-agent-system/SKILL|enterprise-multi-agent-system]] -- Multi-agent orchestration and CLI workers
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

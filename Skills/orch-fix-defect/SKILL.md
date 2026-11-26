@@ -29,7 +29,7 @@ Actor · action · target: **orch · fix · defect**. Rigorous workflow for defe
 ## Operation settings
 
 - **Phase 1: Root Cause Investigation:**
-  - Route non-obvious root causes directly to [[Skills/systematic-debugging/SKILL|systematic-debugging]].
+  - Route non-obvious root causes directly to `systematic-debugging` (from `superpowers` plugin).
   - Investigate logs, trace data flows, and form a testable hypothesis before touching application code.
 - **Phase 2: Failing Test Reproduction (Red):**
   - Route test reproduction to [[Skills/tdd-workflow/SKILL|tdd-workflow]].
@@ -38,8 +38,8 @@ Actor · action · target: **orch · fix · defect**. Rigorous workflow for defe
   - Implement minimal, targeted fix to turn the regression test green.
   - Apply [[Skills/error-handling/SKILL|error-handling]] patterns with typed exceptions.
 - **Phase 4: Quality Gate & Verification:**
-  - Invoke [[Skills/verification-before-completion/SKILL|verification-before-completion]] before claiming completion.
-  - Run full test suite, verify clean git diff, and run [[Skills/review/SKILL|review]].
+  - Invoke `verification-before-completion` (from `superpowers` plugin) before claiming completion.
+  - Run full test suite, verify clean git diff, and run [[Skills/differential-review/SKILL|differential-review]].
 
 ## Example
 
@@ -54,11 +54,11 @@ orch-fix-defect: poller crashes on empty NWS response
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
-- [[Skills/systematic-debugging/SKILL|systematic-debugging]] — วินิจฉัยหาสาเหตุรากเหง้าอย่างเป็นระบบ 4 ขั้นตอน
+## Connected Skills
+- `systematic-debugging` (from `superpowers` plugin) — วินิจฉัยหาสาเหตุรากเหง้าอย่างเป็นระบบ 4 ขั้นตอน
 - [[Skills/tdd-workflow/SKILL|tdd-workflow]] — วงจรเขียน Test ยืนยันบั๊กก่อนแก้โค้ดจริง
 - [[Skills/error-handling/SKILL|error-handling]] — จัดการข้อผิดพลาดและ Exception Hierarchy
-- [[Skills/verification-before-completion/SKILL|verification-before-completion]] — ตรวจสอบและรันเทสต์ครบถ้วนก่อนปิดงาน
-- [[Skills/review/SKILL|review]] — ตรวจทานโค้ดหลังแก้ไข
+- `verification-before-completion` (from `superpowers` plugin) — ตรวจสอบและรันเทสต์ครบถ้วนก่อนปิดงาน
+- [[Skills/differential-review/SKILL|differential-review]] — ตรวจทานโค้ดหลังแก้ไข
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

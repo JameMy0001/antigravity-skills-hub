@@ -509,7 +509,7 @@ creation) and is tuned for small corpora. Use this skill when you want agent-in-
 use llmwiki when you want batch compile of a source directory.
 
 ---
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 - [[Skills/codebase-onboarding/SKILL|codebase-onboarding]] — บันทึกข้อมูลสถาปัตยกรรมลงใน Wiki
 - [[Skills/ocr-and-documents/SKILL|ocr-and-documents]] — สกัดเนื้อหาจากเอกสารมาจัดเก็บใน Wiki
 

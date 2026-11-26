@@ -239,8 +239,8 @@ Report: topic, layout, style, aspect, language, output path, files created.
 5. **image_generate aspect ratios** — the tool only supports `landscape`, `portrait`, and `square`. Custom ratios like `3:4` should map to the nearest option (portrait in that case).
 
 ---
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
-- [[Skills/visualize/SKILL|visualize]] — สรุปข้อมูลเชิงภาพอย่างรวดเร็ว
+## Connected Skills
+- `generative_ui` (Antigravity built-in) / [[Skills/excalidraw/SKILL|excalidraw]] — สรุปข้อมูลเชิงภาพอย่างรวดเร็ว
 - [[Skills/powerpoint/SKILL|powerpoint]] — นำ Infographic ไปวางในสไลด์นำเสนอ
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

@@ -477,14 +477,14 @@ When the user asks for a specific visual identity (e.g., *"Make it look like Str
 
 ---
 
-## 🔗 Connected Skills
-- [[Skills/modern-web-guidance/SKILL|modern-web-guidance]] — มาตรฐาน Web API และเทคนิค CSS ล่าสุด
-- [[Skills/canvas/SKILL|canvas]] — สร้าง Live React Canvas สำหรับวิเคราะห์ข้อมูลคู่ขนาน
+## Connected Skills
+- `modern-web-guidance` (from `modern-web-guidance-plugin`) — มาตรฐาน Web API และเทคนิค CSS ล่าสุด
+- `generative_ui` (Antigravity built-in) / [[Skills/claude-design/SKILL|claude-design]] — สร้าง Live React Canvas สำหรับวิเคราะห์ข้อมูลคู่ขนาน
 - [[Skills/document-design/SKILL|document-design]] — แปลงผลงาน UI สู่เอกสารสิ่งพิมพ์และรายงาน Web-to-PDF
 - [[Skills/playwright-cli/SKILL|playwright-cli]] — ตรวจสอบภาพหน้าจอและทดสอบ Interaction จริงในเบราว์เซอร์
 - [[Skills/playwright-trace/SKILL|playwright-trace]] — วิเคราะห์ Trace เมื่อ UI ทำงานผิดพลาด
-- [[Skills/chrome-extensions/SKILL|chrome-extensions]] — พัฒนา UI ในรูปแบบส่วนขยายเบราว์เซอร์
+- `chrome-extensions` (from `modern-web-guidance-plugin`) — พัฒนา UI ในรูปแบบส่วนขยายเบราว์เซอร์
 - [[Skills/tdd-workflow/SKILL|tdd-workflow]] — พัฒนา Component ด้วยหลักการ Test-Driven Development
-- [[Skills/verification-before-completion/SKILL|verification-before-completion]] — ตรวจสอบและยืนยันคุณภาพก่อนส่งมอบงาน
+- `verification-before-completion` (from `superpowers` plugin) — ตรวจสอบและยืนยันคุณภาพก่อนส่งมอบงาน
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

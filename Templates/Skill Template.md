@@ -23,11 +23,11 @@ category: General
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 
 เชื่อมโยงทักษะที่มักใช้งานร่วมกันก่อนหรือหลังทักษะนี้ (ช่วยสร้างเส้นใยใน Obsidian Graph View):
 - ก่อนหน้า: [[Skills/create-skill/SKILL|create-skill]]
-- ถัดไป: [[Skills/review/SKILL|review]]
+- ถัดไป: [[Skills/differential-review/SKILL|differential-review]]
 
 ---
 

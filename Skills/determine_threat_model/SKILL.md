@@ -179,7 +179,7 @@ Use the following structure for the section:
     Threat Model` section of `implementation_plan.md` when it exists.
 
 ---
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 - [[Skills/review-security/SKILL|review-security]] — สแกนหาช่องโหว่ความปลอดภัยตาม Threat Model ที่กำหนด
 - [[Skills/error-handling/SKILL|error-handling]] — ป้องกันการรั่วไหลของข้อมูลลับผ่าน Error messages
 - [[Skills/backend-patterns/SKILL|backend-patterns]] — วางสถาปัตยกรรมป้องกัน Injection, Auth bypass, IDOR

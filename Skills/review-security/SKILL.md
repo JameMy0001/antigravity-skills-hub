@@ -1,70 +1,57 @@
 ---
 name: review-security
-description: Review code changes for security vulnerabilities, entry points, and trust boundaries.
+description: Security review workflow for PRs, diffs, APIs, and agent codebases. Coordinates differential security review, fail-open insecure defaults checks, sharp-edges API audits, dependency supply-chain checks, and threat modeling.
 aliases:
   - review-security
+  - security-audit
+  - appsec-review
 category: "05 - Security & Code Quality"
 tags:
   - agent-skill
   - quality-security
+  - security
+  - appsec
   - stage-5
 ---
 
-# Review Security
+# Security Review Orchestrator
 
-> [!NOTE] Single-Agent Mode (Default)
-> If autonomous subagents are disabled or the user did not explicitly request a subagent, **do not launch a subagent**. Instead, perform the security review directly within this session by analyzing git diffs, inspecting dependencies, and auditing authentication/authorization boundaries.
-
-Use this skill when the user asks to run `/review-security`.
-
-If running with a subagent (explicitly requested by user), launch exactly one `security-review` subagent with:
-
-- `run_in_background: false` unless explicitly asked to run in background
-- `description: "Security Review"`
-- `subagent_type: "security-review"`
-
-The review subagent computes the local diff from the repository path, so do not compute the diff yourself before launching it. The repository path should be the active workspace or repository root for the code the user wants reviewed.
-
-By default, the review subagent infers the repository's actual base branch, such as `main`, when computing `branch changes`. In most cases, do not provide `Base Branch`. Only provide it if you know the current branch or PR should be compared against a specific branch other than the repository's default base branch, such as when you created the current branch from another branch.
-
-Special case: if the user explicitly asks to review a specific PR or branch, make sure that target is checked out before launching the subagent:
-- Examples include `github.com/... /review`, `review {link}`, or `review {branch-name}`.
-- Resolve the provided PR link, PR number, or branch name to the PR head branch or named branch.
-- Check whether the target branch is already the currently checked out local branch. If it is, continue.
-- If a different branch is currently checked out, try to switch to the target branch.
-- If Git refuses to switch because local files would be overwritten, conflicts need resolution, or another checkout blocker occurs, explain the blocker and ask whether the user wants to stash local changes before retrying.
-- Only stash after the user confirms. If the stash succeeds, retry switching to the target branch.
-- Launch the review subagent only after the target branch is checked out locally.
-
-Use this exact prompt shape:
-
-```text
-Full Repository Path: <absolute repository path>
-Diff: <one of: "branch changes", "uncommitted changes">
-Base Branch: <only include this line when reviewing branch changes against a known specific base branch>
-Custom Instructions: <only include this line when the user gave specific review instructions>
-```
-
-Default to `branch changes`, which reviews branch changes against the merge-base with the default/base branch, including committed, staged, and unstaged changes. If the user asks to review only uncommitted, local working tree, dirty, or not-yet-committed changes, use `uncommitted changes`.
-
-If the review subagent fails before producing findings, inspect the failure text.
-
-- If the failure is caused by calling the subagent incorrectly, such as a missing `Full Repository Path`, missing `Diff`, wrong prompt shape, or wrong subagent type, correct the invocation and retry it once immediately.
-- For any other subagent failure, retry once with the same prompt shape.
-- If the same failure persists after the retry, stop. Briefly tell the user that the review subagent could not complete and include the short error or blocker. Do not keep retrying.
-
-After the subagent finishes, summarize the result:
-
-- If it reports that no diff was found or the diff is empty, tell the user in one sentence that there was no diff to review.
-- If it found no issues, give a one-line status such as "Security review found 2 findings / Security review found no issues".
-- If it found issues, print a compact markdown table with one row per finding, sorted by severity (highest first), using exactly these columns: Severity, Location (file:line), Finding. Put the file and line in the location column as `file:line`.
-
-Do not fix findings or rerun review unless the user explicitly asks for that next step.
+Perform evidence-backed security reviews on repository code, PR diffs, configurations, and dependencies directly in the active session (or with explicit subagent delegation when requested by the user).
 
 ---
 
-## 🔗 Connected Skills
-- [[Skills/review/SKILL|review]]
-- [[Skills/deploy-with-vercel/SKILL|deploy-with-vercel]]
+## Review Pipeline (Execute by Risk Surface)
 
-<!-- v1.1.0 synchronized: 2026-09-29 -->
+1. **Differential PR / Branch Review** (for diffs, commits, PRs):
+   - Load `differential-review` (`Skills/differential-review/SKILL.md`) to classify risk by auth/crypto/data/external calls, trace git blame history, compute caller blast radius, and verify test coverage of modified paths.
+2. **Insecure Defaults & Fail-Open Audit** (for configs, auth, crypto, environment handling):
+   - Check for hardcoded/fallback secrets (`JWT_SECRET || 'dev'`), permissive CORS (`*` with credentials), fail-open catch blocks that allow auth on error, debug flags left on in production, and weak cryptographic primitives (`MD5`, `SHA1`, `Math.random()`).
+3. **API & Config Footguns**:
+   - Load `sharp-edges` (`Skills/sharp-edges/SKILL.md`) to detect error-prone APIs or unsafe developer defaults.
+4. **Dependency Supply-Chain Risk** (when `package.json`, lockfiles, or `pyproject.toml` changed):
+   - Load `supply-chain-risk-auditor` (`Skills/supply-chain-risk-auditor/SKILL.md`) to inspect advisories, install scripts, and unmaintained dependencies.
+5. **Trust Boundary & Agent Runtime Checks**:
+   - Load `determine_threat_model` (`Skills/determine_threat_model/SKILL.md`) for system-wide entry points.
+   - Load `agent-security-hardening` (`Skills/agent-security-hardening/SKILL.md`) when auditing AI agents, MCP servers, or tool gateways.
+
+---
+
+## Output Format
+
+Report verified findings only (with exact `file:line` references and concrete exploit/failure conditions):
+
+| Severity | Location | Finding | Remediation |
+| :--- | :--- | :--- | :--- |
+| 🔴 Critical / 🟡 Warning / 🟢 Info | `path/to/file:line` | Concrete defect and impact | Minimal surgical fix |
+
+If no findings exist within the inspected scope, explicitly state what files/diffs were checked and any remaining unverified surfaces.
+
+---
+
+## Connected Skills
+
+- [[Skills/differential-review/SKILL|differential-review]] -- Risk-first PR/diff security review
+- [[Skills/sharp-edges/SKILL|sharp-edges]] -- API & configuration footgun analysis
+- [[Skills/supply-chain-risk-auditor/SKILL|supply-chain-risk-auditor]] -- Lockfile & dependency risk audit
+- [[Skills/agent-security-hardening/SKILL|agent-security-hardening]] -- Agent runtime & untrusted input hardening
+- [[Skills/determine_threat_model/SKILL|determine_threat_model]] -- Threat modeling & trust boundaries

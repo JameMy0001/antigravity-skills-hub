@@ -163,9 +163,9 @@ Always provide:
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 - [[Skills/orch-fix-defect/SKILL|orch-fix-defect]] — การแก้บักในระดับ Application Code
-- [[Skills/loop/SKILL|loop]] — ตรวจสอบเมื่อ Autonomous Loop ทำงานซ้ำซ้อน
-- [[Skills/goal/SKILL|goal]] — จัดการ Goal Execution เมื่อพบปัญหา Context Drift
+- `automation` (Antigravity built-in scheduled automation) — ตรวจสอบเมื่อ Autonomous Loop ทำงานซ้ำซ้อน
+- `agent-introspection-debugging` / `/goal` workflow — จัดการ Goal Execution เมื่อพบปัญหา Context Drift
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

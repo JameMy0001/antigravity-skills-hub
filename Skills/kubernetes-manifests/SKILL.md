@@ -22,7 +22,7 @@ Standardized specifications for crafting resilient, secure, and production-ready
 
 ---
 
-## 🛡️ Production Checklist
+## Production Checklist
 
 1. **Explicit Resource Requests & Limits**:
    - Every container MUST declare `resources.requests` and `resources.limits` for both CPU and Memory to prevent OOMKills and noisy-neighbor node starvations.
@@ -38,7 +38,7 @@ Standardized specifications for crafting resilient, secure, and production-ready
 
 ---
 
-## 📦 Reference Architecture: Production Deployment & Service
+## Reference Architecture: Production Deployment & Service
 
 ```yaml
 apiVersion: apps/v1
@@ -124,9 +124,9 @@ spec:
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 - [[Skills/docker-and-compose/SKILL|docker-and-compose]] — บิลด์ Docker Image ให้พร้อมสำหรับ Kubernetes
 - [[Skills/git-workflow/SKILL|git-workflow]] — วงจร GitOps และการกำหนด Tag Semantic Versioning
-- [[Skills/verification-before-completion/SKILL|verification-before-completion]] — ตรวจสอบ Manifest ด้วย `kubectl diff` หรือ `kubeval` ก่อนปล่อยระบบ
+- `verification-before-completion` (from `superpowers` plugin) — ตรวจสอบ Manifest ด้วย `kubectl diff` หรือ `kubeval` ก่อนปล่อยระบบ
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

@@ -197,8 +197,8 @@ See `references/colors.md` for full color tables. Quick reference:
 - For larger examples, see `references/examples.md`
 
 ---
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
-- [[Skills/visualize/SKILL|visualize]] — สร้างชาร์ตหรือภาพประกอบในบทสนทนา
+## Connected Skills
+- `generative_ui` (Antigravity built-in) / [[Skills/excalidraw/SKILL|excalidraw]] — สร้างชาร์ตหรือภาพประกอบในบทสนทนา
 - [[Skills/architecture-diagram/SKILL|architecture-diagram]] — สำหรับไดอะแกรมสถาปัตยกรรมแบบ Technical SVG
 - [[Skills/baoyu-infographic/SKILL|baoyu-infographic]] — สำหรับการทำ Infographic เพื่อการนำเสนอ
 

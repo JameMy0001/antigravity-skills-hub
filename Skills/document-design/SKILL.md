@@ -152,6 +152,22 @@ Reading comfort depends on the harmonious interaction of typeface, optical size,
   - Body Text: `1.45` to `1.6` for effortless line transitions.
   - Headings: `1.15` to `1.25` to keep multi-line titles tightly bound.
 
+### 3. Critical Rule for Thai & Non-Spaced Scripts: Zero Justification (Left-Aligned Only)
+- **STRICT PROHIBITION: Never use `text-align: justify;` in Thai documents.**
+  - Thai script does not use spaces between words; spaces represent phrase, clause, or sentence boundaries.
+  - When `text-align: justify` is applied, rendering engines (especially Google Docs, Microsoft Word, and browser engines) force word-spacing to stretch, creating massive, grotesque, and unreadable whitespace gaps between clauses.
+  - **Always enforce `text-align: left !important;`** for all body paragraphs, table cells, and callouts in Thai documents.
+  - Allow natural line wrapping using `overflow-wrap: break-word;` and clean semantic sentence rhythm.
+
+### 4. Anti-AI Slop & Human-Crafted Editorial Protocol
+Digital documents produced by AI often suffer from artificial "slop" that immediately marks them as synthetic drafts:
+- **Ban Robotic Jargon Fluff:** Eliminate pretentious filler words such as "Master Dossier", "Comprehensive Paradigm", "Holistic Framework", "บริบททางภูมิศาสตร์และประวัติศาสตร์อย่างลึกซึ้ง", "องค์รวม", "ยุทธศาสตร์แบบบูรณาการ".
+- **Write Like an Authentic Human Researcher:** Write in a direct, grounded, evidence-based voice of someone who actually investigated the field, visited the physical market, spoke with fishermen/vendors, and analyzed practical problems.
+- **Natural Vertical Rhythm & Line Breaks:**
+  - **Never cram metadata on one line:** Avoid `หัวข้อ:    เนื้อหา` or squeezing long titles onto one line. Give labels and headings their own line or place them in a clean two-column table.
+  - **Never compress multi-item lists into run-on paragraphs:** Never write `(1) เรื่องที่หนึ่ง (2) เรื่องที่สอง (3) เรื่องที่สาม` inside a single continuous block of text. Break them into clean, structured bullet points or dedicated lines.
+  - **Breathing Room:** Ensure paragraphs are focused (3-5 sentences maximum per block) with clean margins (`margin-bottom: 12px;`).
+
 ---
 
 ## Modern Web-to-PDF Pipeline (Playwright & CSS Paged Media)
@@ -457,7 +473,7 @@ def add_callout_box(doc, title: str, text: str):
 
 ---
 
-## 🔗 Connected Skills
+## Connected Skills
 - [[Skills/docx/SKILL|docx]] — สร้างและจัดการเอกสาร Word (.docx) ตามข้อกำหนดสไตล์
 - [[Skills/pdf/SKILL|pdf]] — จัดการ ตัด รวม และตรวจสอบไฟล์ PDF
 - [[Skills/powerpoint/SKILL|powerpoint]] — ออกแบบและสร้างสไลด์นำเสนอ PowerPoint 16:9
@@ -465,6 +481,6 @@ def add_callout_box(doc, title: str, text: str):
 - [[Skills/ocr-and-documents/SKILL|ocr-and-documents]] — สกัดข้อมูลจากเอกสารเดิมมาจัดรูปแบบใหม่
 - [[Skills/claude-design/SKILL|claude-design]] — เชื่อมต่อการออกแบบ UI และ Digital Artifacts สู่เอกสารจริง
 - [[Skills/playwright-cli/SKILL|playwright-cli]] — เรนเดอร์ HTML สู่ PDF ระดับสิ่งพิมพ์ผ่าน CLI
-- [[Skills/verification-before-completion/SKILL|verification-before-completion]] — ตรวจสอบความถูกต้องและสัดส่วนก่อนส่งมอบ
+- `verification-before-completion` (from `superpowers` plugin) — ตรวจสอบความถูกต้องและสัดส่วนก่อนส่งมอบ
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

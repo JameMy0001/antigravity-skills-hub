@@ -176,7 +176,7 @@ No extra dependencies needed — pymupdf covers split, merge, search, and text e
 - For PowerPoint: see the `powerpoint` skill (uses python-pptx)
 
 ---
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 - [[Skills/pdf/SKILL|pdf]] — จัดการและเปิดไฟล์ PDF ต้นฉบับ
 - [[Skills/docx/SKILL|docx]] — นำข้อความที่สกัดได้ไปจัดรูปแบบใน Word
 - [[Skills/llm-wiki/SKILL|llm-wiki]] — รวบรวมข้อมูลที่แปลงได้เข้าสู่ Knowledge Base

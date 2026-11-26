@@ -572,7 +572,7 @@ export async function GET(request: Request) {
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 - [[Skills/api-design/SKILL|api-design]] — ออกแบบ RESTful API endpoints และ conventions
 - [[Skills/database-migrations/SKILL|database-migrations]] — บริหารจัดการ Database Schema แบบ Zero-downtime
 - [[Skills/error-handling/SKILL|error-handling]] — รูปแบบ Typed Error handling สำหรับ API

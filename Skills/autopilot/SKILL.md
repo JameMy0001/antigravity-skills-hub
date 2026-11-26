@@ -57,10 +57,9 @@ Lead with the cause when reporting an action or finding. If you are blocked, say
 
 ---
 
-## 🔗 Connected Skills
-- [[Skills/split-to-prs/SKILL|split-to-prs]]
-- [[Skills/review/SKILL|review]]
-- [[Skills/review-security/SKILL|review-security]]
-- [[Skills/review-bugbot/SKILL|review-bugbot]]
+## Connected Skills
+- [[Skills/split-to-prs/SKILL|split-to-prs]] -- Split large branches into small reviewable PRs
+- [[Skills/review-security/SKILL|review-security]] -- Security audit on PR diffs
+- [[Skills/differential-review/SKILL|differential-review]] -- Risk-first PR diff security review
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

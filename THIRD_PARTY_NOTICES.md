@@ -1,118 +1,71 @@
 # Third-Party Notices & Upstream Acknowledgments
 
-This repository (`antigravity-skills-hub`) is an original compilation and system architecture
-created by **Jamemm** ([@JameMy0001](https://github.com/JameMy0001)). The following open-source
-projects, libraries, and published works inspired or contributed to specific skills in this vault.
+This repository (`antigravity-skills-hub`) is an organized personal & cross-agent skills architecture built on the open **Agent Skills** specification (`agentskills.io`). The following open-source projects, standards, and libraries power specific skills in this vault.
 
 ---
 
-## 1. Anthropic, PBC — Document Processing Skills
+## 1. Anthropic, PBC -- Document Processing, Skill Creator & MCP Builder
 
-**Affects:** `Skills/docx/`, `Skills/xlsx/`, `Skills/powerpoint/`, `Skills/pdf/`
+**Affects:** `Skills/docx/`, `Skills/xlsx/`, `Skills/powerpoint/`, `Skills/pdf/`, `Skills/create-skill/`, `Skills/mcp-builder/`
 
-The companion Python helper scripts within these four skill directories (`scripts/`) were
-originally derived from Claude document-processing skills published by Anthropic, PBC.
+Derived from Anthropic's official open-source repository (`https://github.com/anthropics/skills`), including the November 2026 Office suite updates (`zipfile` handling, `apply_theme.js`, `slide_text.py`, `markitdown` guidance) and Apache 2.0 licensing migration.
 
-> © 2025 Anthropic, PBC. All rights reserved.  
-> Anthropic Consumer Terms: https://www.anthropic.com/legal/consumer-terms  
-> Anthropic Commercial Terms: https://www.anthropic.com/legal/commercial-terms
-
-The `SKILL.md` instruction files and YAML frontmatter in these directories constitute
-original editorial and architectural work by Jamemm and are licensed under the MIT License.
-
-**Open-Source Replacements Available:**  
-Users who require fully open-source-licensed implementations can replace these scripts
-using standard Python libraries listed in `requirements.txt`:
-```
-pip install python-docx openpyxl python-pptx pymupdf pypdf
-```
+> License: **Apache License 2.0** (see `LICENSE.txt` inside each skill directory).
 
 ---
 
-## 2. Andrej Karpathy — LLM Wiki Architecture
+## 2. Trail of Bits -- Security Review & Supply-Chain Auditing
 
-**Affects:** `Skills/llm-wiki/`
+**Affects:** `Skills/differential-review/`, `Skills/sharp-edges/`, `Skills/supply-chain-risk-auditor/`
 
-Knowledge base architecture and Markdown-wiki-linking patterns inspired by
-Andrej Karpathy's LLM educational methodology and the nanogpt / LLM.c open-source projects.
-
-> Andrej Karpathy — https://github.com/karpathy  
-> Licensed under MIT License where applicable.
+Security auditing workflows and lockfile analysis scripts sourced from `https://github.com/trailofbits/skills`.
 
 ---
 
-## 3. Edward Tufte — Document Design Principles
+## 3. Expo Team -- React Native & Expo Skills
 
-**Affects:** `Skills/document-design/`
+**Affects:** `Skills/expo-router/`, `Skills/expo-native-ui/`, `Skills/expo-upgrade/`, `Skills/eas-workflows/`
 
-Information design rules, data-ink ratio principles, and table design guidelines derived from
-Edward Tufte's published works on visual display of quantitative information.
-
-> Edward Tufte — "The Visual Display of Quantitative Information" (1983)  
-> https://www.edwardtufte.com
+Official Expo SDK, Expo Router, native UI, and EAS CI/CD workflow skills sourced from `https://github.com/expo/skills` (MIT License).
 
 ---
 
-## 4. Google DeepMind / Antigravity Team — Agentic Workflow Standards
+## 4. Everything Claude Code (ECC) -- Engineering & Python/Database Workflows
 
-**Affects:** `Skills/gemini-api-dev/`, global auto-dispatch directive patterns
+**Affects:** `Skills/api-design/`, `Skills/backend-patterns/`, `Skills/codebase-onboarding/`, `Skills/database-migrations/`, `Skills/error-handling/`, `Skills/fastapi-backend/`, `Skills/git-workflow/`, `Skills/python-testing/`, `Skills/tdd-workflow/`, `Skills/agent-introspection-debugging/`, `Skills/agent-security-hardening/`, `Skills/orch-fix-defect/`
 
-Agentic workflow patterns, tool-dispatch standards, and SDK integration guidance
-inspired by Google's Antigravity (AGY) platform documentation and the Gemini API.
-
-> Google DeepMind — https://deepmind.google  
-> Google AI Studio — https://aistudio.google.com  
-> Apache 2.0 License for open-source components.
+Sourced and adapted from `https://github.com/affaan-m/everything-claude-code` (MIT License).
 
 ---
 
-## 5. Nous Research — Hermes Agent Skills
+## 5. Microsoft Playwright CLI
 
-**Affects:** `Skills/systematic-debugging/`, `Skills/architecture-diagram/`, `Skills/excalidraw/`,
-`Skills/baoyu-infographic/`, `Skills/llm-wiki/`, `Skills/ocr-and-documents/`
+**Affects:** `Skills/playwright-cli/`
 
-Several skills were catalogued from the Hermes Agent framework maintained by Nous Research.
-Hermes is an open-source multi-agent orchestration project built on top of function-calling LLMs.
-
-> Nous Research — https://nousresearch.com  
-> GitHub: https://github.com/NousResearch  
-> Licensed under Apache 2.0 License.
+Browser automation skill and CLI workflows from `https://github.com/microsoft/playwright-cli` (v0.1.25+, Apache 2.0 License).
 
 ---
 
-## 6. Open-Source Python Libraries
+## 6. UI/UX Pro Max
 
-The `requirements.txt` and companion scripts in this repository rely on the following
-fully open-source Python libraries:
+**Affects:** `Skills/ui-ux-pro-max/`
 
-| Library | License | Repository |
-|---|---|---|
-| `python-docx` | MIT | https://github.com/python-openxml/python-docx |
-| `openpyxl` | MIT | https://github.com/theorchard/openpyxl |
-| `python-pptx` | MIT | https://github.com/scanny/python-pptx |
-| `pymupdf` (fitz) | AGPL-3.0 / Commercial | https://github.com/pymupdf/PyMuPDF |
-| `pypdf` | BSD-3-Clause | https://github.com/py-pdf/pypdf |
-| `Pillow` | HPND | https://github.com/python-pillow/Pillow |
-| `pyyaml` | MIT | https://github.com/yaml/pyyaml |
-| `playwright` | Apache 2.0 | https://github.com/microsoft/playwright-python |
-
-> ⚠️ **PyMuPDF (fitz)** is AGPL-3.0 licensed for open-source use. If you intend to use it
-> in a commercial closed-source product, a commercial license from Artifex is required.
-> See: https://pymupdf.readthedocs.io/en/latest/about.html#license-and-copyright
+Searchable local UI styles, palettes, typography pairings, and accessibility reasoning engine from `https://github.com/nextlevelbuilder/ui-ux-pro-max-skill` (MIT License).
 
 ---
 
-## Compilation Copyright
+## 7. Antigravity Plugins (Managed Externally via `agy plugin`)
 
-The **system architecture**, **8-Stage SDLC lifecycle design**, **Obsidian Knowledge Graph
-topology**, **bidirectional wikilink mesh**, **Canvas workflow visual**, **Auto-Dispatch
-Directive (AGENTS.md)**, **multi-platform symlink installation system**, and overall
-**skill curation and categorization** in this repository are original intellectual works
-created by **Jamemm** ([@JameMy0001](https://github.com/JameMy0001)) and are protected
-under the MIT License, Copyright © 2026 Jamemm.
+The following upstream skill suites are installed natively as Antigravity plugins rather than duplicated in `Skills/` (avoiding priority shadowing):
+- **Superpowers (`v7.0.2`)** -- `https://github.com/obra/superpowers` (MIT)
+- **Obsidian Skills (`v1.2.3`)** -- `https://github.com/obsidianmd/obsidian-skills` (MIT)
+- **Modern Web Guidance (`v1.0.2`)** -- Google `modern-web-guidance-plugin`
+- **Supabase (`v0.1.17`)**, **Vercel (`v0.56.0`)**, **Context7 (`v1.0.1`)**, **Chrome DevTools (`v1.10.1`)**
 
 ---
 
-*For licensing questions, contact: Jamerrmool@gmail.com*
+## 8. Open-Source Libraries & References
 
-<!-- v1.1.0 synchronized: 2026-09-29 -->
+- **Andrej Karpathy -- LLM Wiki Pattern**: `Skills/llm-wiki/`
+- **Edward Tufte -- Visual Display of Quantitative Information**: `Skills/document-design/`
+- **Python Libraries**: `python-docx`, `openpyxl`, `python-pptx`, `pypdf`, `pdfplumber`, `reportlab`, `Pillow`, `pyyaml`, `defusedxml`, `beautifulsoup4`, `pymupdf` (AGPL-3.0 for open-source use).

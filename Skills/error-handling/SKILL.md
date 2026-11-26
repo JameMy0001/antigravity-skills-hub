@@ -431,7 +431,7 @@ Before merging any code that touches error handling:
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
+## Connected Skills
 - [[Skills/backend-patterns/SKILL|backend-patterns]] — ใช้งานร่วมกับ Service & Controller layers
 - [[Skills/api-design/SKILL|api-design]] — กำหนด HTTP Error Status Code และ Error Body
 - [[Skills/orch-fix-defect/SKILL|orch-fix-defect]] — แก้ปัญหาเมื่อเกิด Unhandled Exceptions

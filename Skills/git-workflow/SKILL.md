@@ -725,10 +725,10 @@ git add node_modules/
 
 ---
 
-## 🔗 Connected Skills (ทักษะที่เกี่ยวข้อง)
-- [[Skills/new-repo/SKILL|new-repo]] — การสร้างและเริ่มต้น Repository ใหม่
+## Connected Skills
+- [[Skills/github-pr-workflow/SKILL|github-pr-workflow]] — การสร้างและเริ่มต้น Repository ใหม่
 - [[Skills/split-to-prs/SKILL|split-to-prs]] — การแบ่งชุดการแก้ไขออกเป็น PR ย่อย
 - [[Skills/autopilot/SKILL|autopilot]] — การจัดการ Merge conflict และการตรวจ CI
-- [[Skills/deploy-with-vercel/SKILL|deploy-with-vercel]] — การปล่อยระบบหลังผ่านการ Merge
+- `deployments-cicd` / `vercel-cli` (from `vercel-plugin`) — การปล่อยระบบหลังผ่านการ Merge
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

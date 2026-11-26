@@ -77,16 +77,16 @@ Before any lesson or heuristic is permanently recorded into a skill, it must pas
 
 To ensure skills continually evolve with world-class engineering standards without manual toil:
 
-1. **Google Modern Web Guidance Engine**:
-   - Query upstream browser and CSS standards before frontend implementations:
-     `npx -y modern-web-guidance@latest search "<topic>"`
-2. **Upstream Agent Registries (VoltAgent / Awesome Agent Skills)**:
-   - Benchmark agent patterns against curated community and enterprise agent skills.
+1. **Live Library & Web Standards**:
+   - Query `modern-web-guidance` plugin and `context7` MCP before frontend or library implementations.
+2. **Upstream Agent Registries (`agentskills.io` / `skills.sh` / `anthropics/skills` / `obra/superpowers` / `trailofbits/skills` / `expo/skills`)**:
+   - Benchmark agent patterns against curated official and community agent skills.
 3. **Framework Modernization Invariant Checks**:
-   - Ingest breaking changes and ergonomic upgrades from Tailwind v4, React 19, Next.js 15, and Pydantic v2.
+   - Ingest breaking changes and ergonomic upgrades from Next.js 16, React 19, Tailwind v4, Pydantic v2, and Expo SDK.
 4. **Automated CLI Ingestion (`evolve_skill.py`)**:
-   - Run `python3 evolve_skill.py audit` to detect and prune bloat.
-   - Run `python3 evolve_skill.py learn <skill> "<lesson>"` to add vetted patterns through the 4-tier gate.
+   - Run `python3 ~/.gemini/config/skills/skill-evolution/scripts/evolve_skill.py audit` to detect and prune bloat.
+   - Run `python3 ~/.gemini/config/skills/skill-evolution/scripts/evolve_skill.py record --task "..." --skills "..." --status PASS --artifacts "..." --insight "..."` to log telemetry.
+   - Run `python3 ~/.gemini/config/skills/skill-evolution/scripts/evolve_skill.py add-pattern --skill <skill> --title "..." --condition "..." --action "..." --avoid "..."` to add vetted patterns through the 4-tier gate.
 
 ---
 
@@ -117,9 +117,9 @@ Every learned heuristic must follow this exact high-density schema:
 
 ---
 
-## 🔗 Connected Skills
+## Connected Skills
 
 - Previous: [[Skills/create-skill/SKILL|create-skill]]
 - Companion: [[Skills/llm-wiki/SKILL|llm-wiki]]
-- Upstream: [[Skills/systematic-debugging/SKILL|systematic-debugging]]
-- Downstream: [[Skills/verification-before-completion/SKILL|verification-before-completion]]
+- Upstream: `systematic-debugging` (from `superpowers` plugin)
+- Downstream: `verification-before-completion` (from `superpowers` plugin)
