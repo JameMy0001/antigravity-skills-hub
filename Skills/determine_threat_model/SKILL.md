@@ -180,7 +180,9 @@ Use the following structure for the section:
 
 ---
 ## Connected Skills
+- [[Skills/audit-context-building/SKILL|audit-context-building]] — วิเคราะห์ฟังก์ชันและ assumptions ก่อนสร้าง Threat Model
 - [[Skills/review-security/SKILL|review-security]] — สแกนหาช่องโหว่ความปลอดภัยตาม Threat Model ที่กำหนด
+- [[Skills/variant-analysis/SKILL|variant-analysis]] — ค้นหาจุดบกพร่องแบบเดียวกันข้ามโมดูล
 - [[Skills/error-handling/SKILL|error-handling]] — ป้องกันการรั่วไหลของข้อมูลลับผ่าน Error messages
 - [[Skills/backend-patterns/SKILL|backend-patterns]] — วางสถาปัตยกรรมป้องกัน Injection, Auth bypass, IDOR
 

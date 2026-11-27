@@ -245,7 +245,8 @@ Generate or update a project-specific CLAUDE.md based on detected conventions. I
 
 ## Connected Skills
 - [[Skills/backend-patterns/SKILL|backend-patterns]] — ทำความเข้าใจโครงสร้างสถาปัตยกรรมของโปรเจกต์
+- [[Skills/audit-context-building/SKILL|audit-context-building]] — วิเคราะห์ invariants และ assumptions เชิงลึกก่อนตรวจสอบช่องโหว่
 - [[Skills/git-workflow/SKILL|git-workflow]] — ตรวจสอบประวัติ Commit และ Branching strategy
-- [[Skills/codebase-onboarding/SKILL|codebase-onboarding]] — การตั้งค่า Environment และ Cursor preferences
+- [[Skills/reverse-engineer-anything/SKILL|reverse-engineer-anything]] — วิเคราะห์ไบนารีหรือแพ็กเกจที่ไม่มีซอร์สโค้ดด้วย REA v6.10.1
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

@@ -37,8 +37,9 @@ Actor · action · target: **orch · fix · defect**. Rigorous workflow for defe
 - **Phase 3: Surgical Fix (Green):**
   - Implement minimal, targeted fix to turn the regression test green.
   - Apply [[Skills/error-handling/SKILL|error-handling]] patterns with typed exceptions.
-- **Phase 4: Quality Gate & Verification:**
+- **Phase 4: Quality Gate, Variant Sweep & Verification:**
   - Invoke `verification-before-completion` (from `superpowers` plugin) before claiming completion.
+  - Run [[Skills/variant-analysis/SKILL|variant-analysis]] after fixing non-trivial bugs to hunt for sibling instances of the same root cause across the codebase.
   - Run full test suite, verify clean git diff, and run [[Skills/differential-review/SKILL|differential-review]].
 
 ## Example
@@ -58,6 +59,7 @@ orch-fix-defect: poller crashes on empty NWS response
 - `systematic-debugging` (from `superpowers` plugin) — วินิจฉัยหาสาเหตุรากเหง้าอย่างเป็นระบบ 4 ขั้นตอน
 - [[Skills/tdd-workflow/SKILL|tdd-workflow]] — วงจรเขียน Test ยืนยันบั๊กก่อนแก้โค้ดจริง
 - [[Skills/error-handling/SKILL|error-handling]] — จัดการข้อผิดพลาดและ Exception Hierarchy
+- [[Skills/variant-analysis/SKILL|variant-analysis]] — ไล่ล่าจุดที่เกิดบักแบบเดียวกันในโมดูลอื่นหลังพบสาเหตุ
 - `verification-before-completion` (from `superpowers` plugin) — ตรวจสอบและรันเทสต์ครบถ้วนก่อนปิดงาน
 - [[Skills/differential-review/SKILL|differential-review]] — ตรวจทานโค้ดหลังแก้ไข
 

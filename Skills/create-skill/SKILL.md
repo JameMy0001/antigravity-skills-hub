@@ -499,8 +499,9 @@ Good luck!
 
 When authoring skills for this vault (`~/.gemini/config/skills/<name>/`):
 - Include `aliases`, `category` (one of the 8 SDLC stages), and `tags` (`agent-skill` + `stage-1..stage-8`).
-- End with `## Connected Skills` linking related vault skills via `[[Skills/<name>/SKILL|<name>]]`.
+- End with `## Connected Skills` linking related vault skills using Obsidian wikilinks (`[[Skills/skill-evolution/SKILL|skill-evolution]]` style, substituting `<skill-name>`).
 - Follow the Zero Decorative Emoji Protocol (no decorative emojis in headings, bullets, or code).
+- Run `verify_skills_vault.py` and `evolve_skill.py audit` after adding or updating skills.
 
 ---
 

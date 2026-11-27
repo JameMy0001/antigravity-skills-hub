@@ -15,7 +15,7 @@ tags:
 ## แผนผังลำดับขั้นตอน
 
 ```text
-[1. Database Migration Safety] ➔ [2. Security & Penetration Check] ➔ [3. CI Verification & Merge] ➔ [4. Production Deploy] ➔ [5. Editorial Delivery]
+[1. Database Migration Safety] -> [2. Security & Penetration Check] -> [3. CI Verification & Merge] -> [4. Production Deploy] -> [5. Editorial Delivery]
 ```
 
 ---
@@ -28,7 +28,7 @@ tags:
   - แยก DDL (โครงสร้าง) ออกจาก DML (ข้อมูล) เสมอ
 
 ### ขั้นที่ 2: ตรวจสอบความปลอดภัยขั้นสุดท้าย (Final Security Gate)
-- **ทักษะที่ใช้:** [[Skills/review-security/SKILL|review-security]]
+- **ทักษะที่ใช้:** [[Skills/audit-context-building/SKILL|audit-context-building]], [[Skills/review-security/SKILL|review-security]], [[Skills/variant-analysis/SKILL|variant-analysis]], `sonarqube` (`sonar-quality-gate`)
 - **สิ่งที่ต้องทำ:**
   - ตรวจสอบ Environment Variables และ Secret Injection
   - ตรวจสอบสิทธิ์การเข้าถึง (Authentication & Authorization)

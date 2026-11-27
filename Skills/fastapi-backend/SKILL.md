@@ -532,7 +532,8 @@ async def list_items(db: AsyncSession = Depends(get_db)):
 
 ## Connected Skills
 
+- [[Skills/modern-python/SKILL|modern-python]] -- uv, ruff, ty, and PEP 735 project tooling
 - [[Skills/python-testing/SKILL|python-testing]] -- Pytest + httpx async API tests
 - [[Skills/api-design/SKILL|api-design]] -- REST semantics & status codes
 - [[Skills/database-migrations/SKILL|database-migrations]] -- Zero-downtime schema migrations
-- [[Skills/docker-and-compose/SKILL|docker-and-compose]] -- Python 3.13 + uv containerization
+- [[Skills/docker-and-compose/SKILL|docker-and-compose]] -- Python 3.13/3.14 + uv containerization

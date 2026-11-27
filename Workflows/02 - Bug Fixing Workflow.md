@@ -15,17 +15,17 @@ tags:
 ## แผนผังลำดับขั้นตอน
 
 ```text
-[1. วิเคราะห์อาการ & Stack Trace] ➔ [2. สร้าง Failing Regression Test] ➔ [3. แก้ไขโค้ดให้ Test เขียว] ➔ [4. ตรวจทาน & ป้องกันเกิดซ้ำ]
+[1. วิเคราะห์อาการ & Stack Trace] -> [2. สร้าง Failing Regression Test] -> [3. แก้ไขโค้ดให้ Test เขียว] -> [4. ตรวจทาน & ไล่ล่า Variant]
 ```
 
 ---
 
 ### ขั้นที่ 1: แยกแยะอาการและค้นหาสาเหตุที่แท้จริง (Triage & Isolation)
-- **ทักษะที่ใช้:** [[Skills/orch-fix-defect/SKILL|orch-fix-defect]]
+- **ทักษะที่ใช้:** `systematic-debugging` (from `superpowers`), [[Skills/orch-fix-defect/SKILL|orch-fix-defect]]
 - **หลักการสำคัญ:**
   - แยกให้ออกว่า "ระบบทำงานผิดปกติ (Broken)" หรือ "ความต้องการเปลี่ยน (Requirement Change)"
   - ตรวจสอบ Stack Trace และ Input ที่ทำให้เกิด Error
-  - หากตัว AI เองติดขัดหรือวนลูป ให้ใช้ [[Skills/agent-introspection-debugging/SKILL|agent-introspection-debugging]] กู้คืนการทำงาน
+  - หากตัว AI เองติดขัดหรือวนลูป ให้ใช้ [[Skills/agent-introspection-debugging/SKILL|agent-introspection-debugging]] และ `diagnosing-superpowers` กู้คืนการทำงาน
 
 ### ขั้นที่ 2: พิสูจน์บักด้วย Failing Regression Test (RED)
 - **ทักษะที่ใช้:** [[Skills/tdd-workflow/SKILL|tdd-workflow]]
@@ -40,9 +40,11 @@ tags:
   1. แก้ไขโค้ดที่จุดเกิดเหตุจนกระทั่ง Regression Test กลับมาผ่าน (เขียว)
   2. รัน Test Suite ทั้งหมดของโปรเจกต์ เพื่อยืนยันว่าการแก้จุดนี้ไม่ไปทำลายฟังก์ชันเดิม
 
-### ขั้นที่ 4: ตรวจทานและบันทึกประวัติ (Review & Gated Commit)
+### ขั้นที่ 4: ตรวจทาน, ไล่ล่า Variant และบันทึกประวัติ (Review, Variant Sweep & Gated Commit)
 - **ทักษะที่ใช้:**
+  - [[Skills/variant-analysis/SKILL|variant-analysis]] — ตรวจหาบักลักษณะเดียวกันในไฟล์หรือโมดูลอื่น
   - [[Skills/differential-review/SKILL|differential-review]] — ตรวจทาน Diff
+  - `verification-before-completion` (from `superpowers`) — รันการตรวจสอบจริงก่อนรายงานผล
   - [[Skills/git-workflow/SKILL|git-workflow]] — บันทึก Commit เป็น `fix: <คำอธิบายสาเหตุและวิธีแก้>`
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

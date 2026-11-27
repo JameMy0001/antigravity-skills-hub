@@ -17,6 +17,7 @@ import sys
 import re
 import json
 import yaml
+import py_compile
 
 _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 LOCAL_VAULT = os.environ.get("SKILLS_VAULT_PATH", _SCRIPT_DIR)
@@ -324,6 +325,38 @@ def check_7_graph_color_groups():
     return errors
 
 
+def check_8_python_syntax():
+    errors = []
+    primary_vault = ICLOUD_VAULT if ICLOUD_VAULT else LOCAL_VAULT
+    for root, dirs, files in os.walk(primary_vault):
+        dirs[:] = [d for d in dirs if d not in {".git", ".venv", "__pycache__", "node_modules"}]
+        for fn in files:
+            if fn.endswith(".py"):
+                fp = os.path.join(root, fn)
+                try:
+                    py_compile.compile(fp, doraise=True)
+                except Exception as e:
+                    errors.append(f"Syntax error in {os.path.relpath(fp, primary_vault)}: {e}")
+    return errors
+
+
+def check_9_dashboard_coverage():
+    errors = []
+    primary_vault = ICLOUD_VAULT if ICLOUD_VAULT else LOCAL_VAULT
+    primary_skills = ICLOUD_SKILLS if ICLOUD_SKILLS else LOCAL_SKILLS
+    dashboard_path = os.path.join(primary_vault, "00 - 🧭 Skills Dashboard.md")
+    if not os.path.isfile(dashboard_path):
+        return [f"Dashboard missing: {dashboard_path}"]
+
+    with open(dashboard_path, "r", encoding="utf-8") as f:
+        dash_text = f.read()
+
+    for s in get_active_skills(primary_skills):
+        if f"Skills/{s}/SKILL" not in dash_text:
+            errors.append(f"Active skill '{s}' is missing from 00 - 🧭 Skills Dashboard.md")
+    return errors
+
+
 def main():
     primary_skills = ICLOUD_SKILLS if ICLOUD_SKILLS else LOCAL_SKILLS
     count = len(get_active_skills(primary_skills)) if os.path.exists(primary_skills) else 0
@@ -339,6 +372,8 @@ def main():
         ("5. Zero broken wikilinks across active vault", check_5_wikilinks),
         (f"6. Canvas Coverage (all {count} active skills in workflow)", check_6_canvas_coverage),
         ("7. Graph Color Groups (Stage 8 in graph.json)", check_7_graph_color_groups),
+        ("8. Python Scripts Syntax (py_compile)", check_8_python_syntax),
+        (f"9. Dashboard Coverage (all {count} active skills indexed)", check_9_dashboard_coverage),
     ]
 
     all_passed = True

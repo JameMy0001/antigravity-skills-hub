@@ -479,6 +479,8 @@ When the user asks for a specific visual identity (e.g., *"Make it look like Str
 
 ## Connected Skills
 - `modern-web-guidance` (from `modern-web-guidance-plugin`) — มาตรฐาน Web API และเทคนิค CSS ล่าสุด
+- [[Skills/vercel-composition-patterns/SKILL|vercel-composition-patterns]] — ออกแบบ React 19 Compound Components ลด boolean props
+- [[Skills/web-design-guidelines/SKILL|web-design-guidelines]] — ตรวจ Accessibility, Focus States และ Web Interface Guidelines
 - `generative_ui` (Antigravity built-in) / [[Skills/claude-design/SKILL|claude-design]] — สร้าง Live React Canvas สำหรับวิเคราะห์ข้อมูลคู่ขนาน
 - [[Skills/document-design/SKILL|document-design]] — แปลงผลงาน UI สู่เอกสารสิ่งพิมพ์และรายงาน Web-to-PDF
 - [[Skills/playwright-cli/SKILL|playwright-cli]] — ตรวจสอบภาพหน้าจอและทดสอบ Interaction จริงในเบราว์เซอร์

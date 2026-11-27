@@ -242,6 +242,7 @@ These patterns require adversarial analysis even in quick triage.
 
 ## Connected Skills
 
-- [[Skills/review-security/SKILL|review-security]] -- Security review hub
-- [[Skills/review-security/SKILL|review-security]] -- Fail-open & default secret checks
+- [[Skills/audit-context-building/SKILL|audit-context-building]] -- Invariant & assumption mapping before hunting
+- [[Skills/review-security/SKILL|review-security]] -- Full security review pipeline & fail-open checks
+- [[Skills/variant-analysis/SKILL|variant-analysis]] -- Cross-codebase hunt for sibling bug variants
 - [[Skills/determine_threat_model/SKILL|determine_threat_model]] -- Trust boundary mapping

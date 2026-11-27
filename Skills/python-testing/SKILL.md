@@ -839,6 +839,7 @@ pytest --pdb
 
 ## Connected Skills
 
+- [[Skills/modern-python/SKILL|modern-python]] -- uv run pytest, ruff, ty, and PEP 735 dev groups
 - [[Skills/fastapi-backend/SKILL|fastapi-backend]] -- FastAPI async endpoints & dependencies
 - [[Skills/tdd-workflow/SKILL|tdd-workflow]] -- General TDD red-green-refactor discipline
 - [[Skills/orch-fix-defect/SKILL|orch-fix-defect]] -- Regression test-first bug fixing

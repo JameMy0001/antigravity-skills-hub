@@ -36,8 +36,8 @@ Activate this skill for:
 - producing a structured human-readable debug report
 
 Do not use this skill as the primary source for:
-- feature verification after code changes; use `verification-loop`
-- framework-specific debugging when a narrower ECC skill already exists
+- feature verification after code changes; use `verification-before-completion` (from `superpowers` plugin)
+- framework-specific debugging when a narrower Vault or plugin skill already exists
 - runtime promises the current harness cannot enforce automatically
 
 ## Four-Phase Loop
@@ -144,12 +144,12 @@ Good pattern:
 - run one direct check
 - change the plan only if the check supports it
 
-## Integration with ECC
+## Integration with Vault & Superpowers
 
-- Use `verification-loop` after recovery if code was changed.
-- Use `continuous-learning-v2` when the failure pattern is worth turning into an instinct or later skill.
-- Use `council` when the issue is not technical failure but decision ambiguity.
-- Use `workspace-surface-audit` if the failure came from conflicting local state or repo drift.
+- Use `verification-before-completion` (`superpowers` plugin) after recovery if code was changed.
+- Use `diagnosing-superpowers` (`superpowers` plugin) when a Superpowers workflow stalled, drifted, or burned excessive tokens.
+- Use [[Skills/skill-evolution/SKILL|skill-evolution]] (`evolve-skill add-pattern` / `record`) when the failure pattern reveals a reusable structural invariant.
+- Run direct workspace verification (`git status`, `readlink`, `verify_skills_vault.py`) when the failure came from conflicting local state or repo drift.
 
 ## Output Standard
 
@@ -164,8 +164,10 @@ Always provide:
 ---
 
 ## Connected Skills
-- [[Skills/orch-fix-defect/SKILL|orch-fix-defect]] — การแก้บักในระดับ Application Code
-- `automation` (Antigravity built-in scheduled automation) — ตรวจสอบเมื่อ Autonomous Loop ทำงานซ้ำซ้อน
-- `agent-introspection-debugging` / `/goal` workflow — จัดการ Goal Execution เมื่อพบปัญหา Context Drift
+- [[Skills/orch-fix-defect/SKILL|orch-fix-defect]] — Defect resolution at application code level
+- [[Skills/skill-evolution/SKILL|skill-evolution]] — Distill durable failure invariants through the 4-tier anti-bloat gate
+- `diagnosing-superpowers` (from `superpowers` plugin) — Post-mortem diagnosis of stalled agent sessions
+- `systematic-debugging` (from `superpowers` plugin) — 4-phase root cause debugging
+- `automation` (Antigravity built-in) — Manage recurring or background schedules safely
 
 <!-- v1.1.0 synchronized: 2026-09-29 -->

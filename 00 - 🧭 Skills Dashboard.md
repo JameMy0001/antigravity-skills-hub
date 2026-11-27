@@ -8,7 +8,7 @@ tags:
   - agent-skills
 ---
 
-# Agent Skills System: คู่มือและสารบัญ 8 ขั้นตอน (53 Vault Skills + Active Plugins)
+# Agent Skills System: คู่มือและสารบัญ 8 ขั้นตอน (58 Vault Skills + Active Plugins)
 
 ศูนย์กลางจัดเก็บและเรียกใช้งาน **Agent Skills** ตามวงจรพัฒนา **SDLC 8 ขั้นตอน** ซิงค์ตรงสู่ Antigravity (`~/.gemini/config/skills/`) และแยกสกิลเฉพาะทางของ Cursor ไว้ที่ `Skills-Cursor/` เพื่อไม่ให้กินงบ Context ของ Antigravity
 
@@ -39,12 +39,17 @@ tags:
 | `modern-web-guidance-plugin` | `1.0.2` | `modern-web-guidance`, `chrome-extensions` |
 | `vercel-plugin` | `0.56.0` | `ai-sdk`, `react-best-practices`, `deployments-cicd`, `vercel-cli`, `workflow` + Vercel MCP |
 | `chrome-devtools-plugin` | `1.10.1` | `chrome-devtools`, `a11y-debugging`, `debug-optimize-lcp`, `memory-leak-debugging` + Chrome DevTools MCP |
+| `sonarqube` | `2.7.0` | `sonar-analyze`, `sonar-fix-issue`, `sonar-quality-gate`, `sonar-triage-dependency-risks` + SonarQube CLI |
+| `firebase` | `1.0.3` | `firebase_firestore`, `firebase_auth_basics`, `firebase_security_rules_auditor`, `firebase_data_connect_basics` |
+| `gemini-api` | `2.9.0` | `gemini-api-cli`, `gemini-api-dev`, `gemini-live-api-dev`, `gemini-omni-flash-api` |
+| `google-cloud-developer` | `1.1.20` | `gcloud`, `google-cloud-recipe-auth`, `finding-google-skills` |
+| `figma` / `canva` / `invideo` | `2.2.208` / `1.0.0` / `0.1.5` | Design-to-code, Figma Code Connect, Canva brand checks, and automated video timelines |
 
 ---
 
-## สารบัญ Vault Skills แยกตาม 8 ขั้นตอน (53 Skills)
+## สารบัญ Vault Skills แยกตาม 8 ขั้นตอน (58 Skills)
 
-### Stage 1: New Features & Architecture (10 skills)
+### Stage 1: New Features & Architecture (11 skills)
 
 | ทักษะ (Skill) | หน้าที่และจังหวะเวลาที่เรียกใช้ |
 | :--- | :--- |
@@ -56,6 +61,7 @@ tags:
 | [[Skills/expo-router/SKILL|`expo-router`]] | Navigation and routing for Expo Router. Covers file-based routes, groups and dynamic routes, folder organization, Link with pre... |
 | [[Skills/expo-upgrade/SKILL|`expo-upgrade`]] | Guidelines for upgrading Expo SDK versions and fixing dependency issues |
 | [[Skills/fastapi-backend/SKILL|`fastapi-backend`]] | FastAPI best practices covering project structure, Pydantic v2 schemas, dependency injection, async handlers, authentication, a... |
+| [[Skills/modern-python/SKILL|`modern-python`]] | Configures Python projects with modern tooling (`uv`, `ruff`, `ty`, PEP 723, PEP 735, `prek`). |
 | [[Skills/python-testing/SKILL|`python-testing`]] | Python testing strategies using pytest, TDD methodology, fixtures, mocking, parametrization, and coverage requirements. Use whe... |
 | [[Skills/tdd-workflow/SKILL|`tdd-workflow`]] | Use this skill when writing new features, fixing bugs, or refactoring code. Enforces test-driven development with 80%+ coverage... |
 
@@ -72,7 +78,7 @@ tags:
 | [[Skills/database-migrations/SKILL|`database-migrations`]] | Safe, reversible database migration patterns: forward-only production changes, expand-contract zero-downtime renames, concurren... |
 | [[Skills/docker-and-compose/SKILL|`docker-and-compose`]] | Production containerization patterns, multi-stage Dockerfiles, Docker Compose orchestrations, non-root security hardening, and ... |
 
-### Stage 4: Web, Mobile UI & Browser (7 skills)
+### Stage 4: Web, Mobile UI & Browser (9 skills)
 
 | ทักษะ (Skill) | หน้าที่และจังหวะเวลาที่เรียกใช้ |
 | :--- | :--- |
@@ -83,12 +89,15 @@ tags:
 | [[Skills/playwright-trace/SKILL|`playwright-trace`]] | Inspect Playwright trace zip files from CLI: list actions, view requests, inspect console errors, snapshots, and execution scre... |
 | [[Skills/speexx-automation/SKILL|`speexx-automation`]] | Automates Speexx language learning courseware (CEFR levels A1, A2, B1, etc.) and timed Level Exit Tests via Chrome DevTools Pro... |
 | [[Skills/ui-ux-pro-max/SKILL|`ui-ux-pro-max`]] | UI/UX design intelligence for web, mobile, and desktop. This skill should be used when designing, building, reviewing, or fixin... |
+| [[Skills/vercel-composition-patterns/SKILL|`vercel-composition-patterns`]] | Scalable React 19 composition patterns: compound components, eliminating boolean prop explosion, explicit variants, and context decoupling. |
+| [[Skills/web-design-guidelines/SKILL|`web-design-guidelines`]] | Audits UI code against Vercel Web Interface Guidelines for accessibility, focus states, semantics, forms, and layout quality. |
 
-### Stage 5: Security & Code Quality (8 skills)
+### Stage 5: Security & Code Quality (10 skills)
 
 | ทักษะ (Skill) | หน้าที่และจังหวะเวลาที่เรียกใช้ |
 | :--- | :--- |
 | [[Skills/agent-security-hardening/SKILL|`agent-security-hardening`]] | Security hardening guidance for AI agent frameworks that process untrusted content, invoke tools, write workspace files, manage... |
+| [[Skills/audit-context-building/SKILL|`audit-context-building`]] | Deep invariant and assumption mapping across functions and call chains prior to bug hunting, threat modeling, or security audits. |
 | [[Skills/determine_threat_model/SKILL|`determine_threat_model`]] | Build a threat model for the repository or component to identify entry points, trust boundaries, sensitive data paths, attack s... |
 | [[Skills/differential-review/SKILL|`differential-review`]] | Performs security-focused differential review of code changes. Adapts analysis depth to codebase size, uses git blame for conte... |
 | [[Skills/error-handling/SKILL|`error-handling`]] | Patterns for robust error handling across TypeScript, Python, and Go. Covers typed errors, error boundaries, retries, circuit b... |
@@ -96,6 +105,7 @@ tags:
 | [[Skills/review-security/SKILL|`review-security`]] | Security review workflow for PRs, diffs, APIs, and agent codebases. Coordinates differential security review, fail-open insecur... |
 | [[Skills/sharp-edges/SKILL|`sharp-edges`]] | Identifies error-prone APIs, dangerous configurations, and footgun designs that enable security mistakes. Use when reviewing AP... |
 | [[Skills/supply-chain-risk-auditor/SKILL|`supply-chain-risk-auditor`]] | Audits a project's dependencies for supply-chain risk: version-matched advisories for direct dependencies and the full lockfile... |
+| [[Skills/variant-analysis/SKILL|`variant-analysis`]] | Hunts sibling instances of a confirmed bug or vulnerability across a codebase using progressive ripgrep, Semgrep, and CodeQL patterns. |
 
 ### Stage 6: Git, CI/CD & Release (6 skills)
 
@@ -120,7 +130,7 @@ tags:
 | [[Skills/excalidraw/SKILL|`excalidraw`]] | Create and edit hand-drawn Excalidraw JSON diagrams: architecture layouts, flowcharts, sequence diagrams, and visual system maps. |
 | [[Skills/llm-wiki/SKILL|`llm-wiki`]] | Karpathy's LLM Wiki: build and query an interlinked Markdown knowledge base for deep research, engineering notes, and codebase ... |
 | [[Skills/mcp-builder/SKILL|`mcp-builder`]] | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services throug... |
-| [[Skills/reverse-engineer-anything/SKILL|`reverse-engineer-anything`]] | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact o... |
+| [[Skills/reverse-engineer-anything/SKILL|`reverse-engineer-anything`]] | Reverse engineer native, managed, Electron/JS, packaged, firmware, and browser targets + build AgentEnv bundles with REA v63 (`rea-agents` v6.10.1). |
 | [[Skills/skill-evolution/SKILL|`skill-evolution`]] | Curated, anti-bloat skill evolution engine. Extracts high-value architectural lessons, consolidates heuristic rules (max 10 rul... |
 | [[Skills/tmux/SKILL|`tmux`]] | Remote-control tmux sessions for interactive CLIs by sending keystrokes and scraping pane output for persistent background proc... |
 | [[Skills/visualloop/SKILL|`visualloop`]] | Auto-launches the VisualLoop desktop app whenever generating or modifying visual artifacts (SVG, HTML UI, diagrams, slides, moc... |

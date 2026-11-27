@@ -39,11 +39,11 @@ Production-grade containerization standards for modern web applications, microse
 
 ## Reference Architectures
 
-### 1. Production Node.js / Next.js Multi-Stage Dockerfile (Node 22/24 LTS)
+### 1. Production Node.js / Next.js Multi-Stage Dockerfile (Node 22/24/26 LTS)
 
 ```dockerfile
 # Stage 1: Base setup
-FROM node:22-alpine AS base
+FROM node:24-alpine AS base
 RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
@@ -60,7 +60,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN corepack enable pnpm && pnpm build
 
 # Stage 4: Production runner
-FROM node:22-alpine AS runner
+FROM node:24-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
@@ -82,7 +82,7 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
 CMD ["node", "server.js"]
 ```
 
-### 2. Production Python / FastAPI Dockerfile (Python 3.13 + uv)
+### 2. Production Python / FastAPI Dockerfile (Python 3.13/3.14 + uv)
 
 ```dockerfile
 FROM ghcr.io/astral-sh/uv:python3.13-bookworm-slim AS builder
@@ -156,6 +156,7 @@ volumes:
 
 ## Connected Skills
 
+- [[Skills/modern-python/SKILL|modern-python]] -- Modern uv, pyproject.toml, and PEP 735 dependency groups
 - [[Skills/database-migrations/SKILL|database-migrations]] -- Run migrations against containerized databases safely
 - [[Skills/kubernetes-manifests/SKILL|kubernetes-manifests]] -- Package container images for Kubernetes deployments
 - [[Skills/supply-chain-risk-auditor/SKILL|supply-chain-risk-auditor]] -- Audit dependencies before baking production images

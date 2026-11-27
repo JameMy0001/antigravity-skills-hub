@@ -22,6 +22,8 @@ Perform evidence-backed security reviews on repository code, PR diffs, configura
 
 ## Review Pipeline (Execute by Risk Surface)
 
+0. **Audit Context Building** (for unfamiliar codebases or multi-module security reviews):
+   - Load `audit-context-building` (`Skills/audit-context-building/SKILL.md`) to map function invariants, implicit assumptions (`nothing found`), and call-chain dependencies *before* vulnerability hunting.
 1. **Differential PR / Branch Review** (for diffs, commits, PRs):
    - Load `differential-review` (`Skills/differential-review/SKILL.md`) to classify risk by auth/crypto/data/external calls, trace git blame history, compute caller blast radius, and verify test coverage of modified paths.
 2. **Insecure Defaults & Fail-Open Audit** (for configs, auth, crypto, environment handling):
@@ -33,6 +35,9 @@ Perform evidence-backed security reviews on repository code, PR diffs, configura
 5. **Trust Boundary & Agent Runtime Checks**:
    - Load `determine_threat_model` (`Skills/determine_threat_model/SKILL.md`) for system-wide entry points.
    - Load `agent-security-hardening` (`Skills/agent-security-hardening/SKILL.md`) when auditing AI agents, MCP servers, or tool gateways.
+6. **Variant Analysis & Static Gate** (after confirming a vulnerability or when SonarQube is connected):
+   - Load `variant-analysis` (`Skills/variant-analysis/SKILL.md`) to hunt for all sibling manifestations across the repository using iterative ripgrep/Semgrep/CodeQL sweeps.
+   - When SonarQube is available, pair with `sonarqube` plugin (`sonar-analyze`, `sonar-triage-dependency-risks`, `sonar-quality-gate`).
 
 ---
 
@@ -50,7 +55,9 @@ If no findings exist within the inspected scope, explicitly state what files/dif
 
 ## Connected Skills
 
+- [[Skills/audit-context-building/SKILL|audit-context-building]] -- Invariant and assumption mapping before vulnerability hunting
 - [[Skills/differential-review/SKILL|differential-review]] -- Risk-first PR/diff security review
+- [[Skills/variant-analysis/SKILL|variant-analysis]] -- Cross-codebase variant hunting with ripgrep/Semgrep/CodeQL
 - [[Skills/sharp-edges/SKILL|sharp-edges]] -- API & configuration footgun analysis
 - [[Skills/supply-chain-risk-auditor/SKILL|supply-chain-risk-auditor]] -- Lockfile & dependency risk audit
 - [[Skills/agent-security-hardening/SKILL|agent-security-hardening]] -- Agent runtime & untrusted input hardening

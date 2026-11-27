@@ -145,7 +145,9 @@ export async function updateProfile(
 
 ## Connected Skills
 
+- [[Skills/vercel-composition-patterns/SKILL|vercel-composition-patterns]] -- Compound components & React 19 component APIs
 - [[Skills/claude-design/SKILL|claude-design]] -- Atomic UI craft, surface archetypes, and anti-slop diagnostics
+- [[Skills/web-design-guidelines/SKILL|web-design-guidelines]] -- Accessibility, focus states, and UI compliance audit
 - [[Skills/ui-ux-pro-max/SKILL|ui-ux-pro-max]] -- Searchable design tokens, font pairings, and accessibility rules
 - [[Skills/api-design/SKILL|api-design]] -- Route Handlers (`app/api/.../route.ts`) and REST contracts
 - [[Skills/tdd-workflow/SKILL|tdd-workflow]] -- Unit and integration tests with Vitest
